@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aulia Jazmi Kusumajati — UI/UX Design Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono (incl. SemiBold 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0D0E10',
+            carbon: '#151619',
+            paper: '#F4F4F0',
+            pure: '#FFFFFF',
+            caution: '#FFD600',
+            muted: '#6B6E75'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          spacing: {
+            'ds-xs': '4px',
+            'ds-sm': '8px',
+            'ds-md': '16px',
+            'ds-lg': '24px',
+            'ds-xl': '32px',
+            'ds-2xl': '48px',
+            'page-x': '40px',
+            'section-y': '64px'
+          },
+          maxWidth: {
+            'ds-content': '1152px'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       INDUSTRIAL BLUEPRINT — FOUNDATIONS TOKENS (SHEET 01)
+    ===================================================================== */
+    :root {
+      /* Surfaces & Signal Palette */
+      --ink: #0D0E10;       /* primary / outline / on-surface / rail */
+      --carbon: #151619;    /* dark panels */
+      --paper: #F4F4F0;     /* surface / archive surface */
+      --pure: #FFFFFF;      /* reading / charts */
+      --caution: #FFD600;   /* on-primary / action / signal */
+      --muted: #6B6E75;     /* metadata / axes */
+
+      /* Semantic Aliases */
+      --primary: var(--ink);
+      --on-primary: var(--caution);
+      --surface: var(--paper);
+      --on-surface: var(--ink);
+      --outline: var(--ink);
+      --dark-border: rgba(255, 255, 255, 0.22);
+
+      /* Layout & Spacing Tokens */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --page-x: 40px;
+      --section-y: 64px;
+      --rail-w: 240px;
+      --header-h: 56px;
+      --content-max: 1152px;
+    }
+
+    /* Square geometry, 0px radius, zero shadows or blur */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      overflow-x: hidden;
+    }
+
+    /* Accessible Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--caution);
+      outline-offset: 2px;
+    }
+    .light-surface :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       TYPOGRAPHY HIERARCHY CLASSES (FOUNDATIONS — SHEET 01 / 02)
+       Format: size / line-height / letter-spacing
+    ===================================================================== */
+    .type-display-xl {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 34px;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+    @media (min-width: 640px) {
+      .type-display-xl {
+        font-size: 48px;
+        line-height: 50px;
+        letter-spacing: -0.75px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .type-display-xl {
+        font-size: 44px;
+        line-height: 46px;
+        letter-spacing: -0.75px;
+      }
+    }
+    @media (min-width: 1280px) {
+      .type-display-xl {
+        font-size: 62px;
+        line-height: 60px;
+        letter-spacing: -1.25px;
+      }
+    }
+    @media (min-width: 1536px) {
+      .type-display-xl {
+        font-size: 72px;
+        line-height: 68px;
+        letter-spacing: -1.5px;
+      }
+    }
+
+    .type-display-lg {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 36px;
+      letter-spacing: -0.25px;
+    }
+    @media (min-width: 640px) {
+      .type-display-lg {
+        font-size: 48px;
+        line-height: 52px;
+        letter-spacing: -0.5px;
+      }
+    }
+
+    .type-headline-lg {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 32px;
+      letter-spacing: -0.25px;
+    }
+    @media (min-width: 640px) {
+      .type-headline-lg {
+        font-size: 36px;
+        line-height: 40px;
+        letter-spacing: -0.25px;
+      }
+    }
+
+    .type-headline-md {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 30px;
+      letter-spacing: 0px;
+    }
+
+    .type-headline-sm {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 26px;
+      letter-spacing: 0px;
+    }
+
+    .type-title-md {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 22px;
+      letter-spacing: 0px;
+    }
+
+    .type-body-lg {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 28px;
+      letter-spacing: 0px;
+    }
+
+    .type-body-md {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0px;
+    }
+
+    .type-body-sm {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: 0px;
+    }
+
+    .type-body-xs {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0px;
+    }
+
+    .type-label-lg {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .type-label-md {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600; /* SemiBold enabled via Google Fonts */
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .type-label-xs {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .type-mono-md {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600; /* SemiBold enabled via Google Fonts */
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .type-mono-sm {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600; /* SemiBold enabled via Google Fonts */
+      font-size: 11px;
+      line-height: 15px;
+      letter-spacing: 0.8px;
+    }
+
+    .type-mono-xs {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 10px;
+      line-height: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* =====================================================================
+       BLUEPRINT GRIDS, HAZARD BANDS & GEOMETRY
+    ===================================================================== */
+    .grid-light {
+      background-image:
+        linear-gradient(to right, rgba(13, 14, 16, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 14, 16, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Solid Industrial Hazard Stripe */
+    .hazard-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFD600,
+        #FFD600 10px,
+        #0D0E10 10px,
+        #0D0E10 20px
+      );
+    }
+
+    .hazard-stripe-thin {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFD600,
+        #FFD600 6px,
+        #0D0E10 6px,
+        #0D0E10 12px
+      );
+    }
+
+    /* Sheet Header Caution Tick Rule (Foundations.png & Components.png motif) */
+    .hazard-tick-bar {
+      height: 14px;
+      background-color: #0D0E10;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        #FFD600 10px,
+        #FFD600 12px
+      );
+      background-size: 100% 6px;
+      background-repeat: repeat-x;
+      background-position: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* 45-degree Chamfered Corners */
+    .chamfer-sm {
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .chamfer-md {
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+
+    /* Giant Hollow Outlined Watermarks */
+    .watermark-light {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(13, 14, 16, 0.11);
+      user-select: none;
+      pointer-events: none;
+    }
+    .watermark-dark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.09);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* L-Bracket Corner Ticks */
+    .bracket-card {
+      position: relative;
+    }
+    .bracket-card::before,
+    .bracket-card::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .bracket-dark::before {
+      top: -2px; left: -2px;
+      border-top: 2px solid #0D0E10;
+      border-left: 2px solid #0D0E10;
+    }
+    .bracket-dark::after {
+      bottom: -2px; right: -2px;
+      border-bottom: 2px solid #0D0E10;
+      border-right: 2px solid #0D0E10;
+    }
+    /* Components.png CARD-INTERACTIVE corner bracket: yellow top-right */
+    .bracket-yellow-tr::before {
+      top: -1px; right: -1px; left: auto;
+      border-top: 3px solid #FFD600;
+      border-right: 3px solid #FFD600;
+    }
+    .bracket-yellow-tr::after {
+      content: none;
+    }
+    /* Components.png CARD-INTERACTIVE-2: yellow top-right + bottom-left */
+    .bracket-yellow-dual::before {
+      top: -1px; right: -1px; left: auto;
+      border-top: 3px solid #FFD600;
+      border-right: 3px solid #FFD600;
+    }
+    .bracket-yellow-dual::after {
+      bottom: -1px; left: -1px; right: auto;
+      border-bottom: 3px solid #FFD600;
+      border-left: 3px solid #FFD600;
+    }
+
+    /* Vertical '+' Crosshair Strip */
+    .crosshair-rail {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 2.2;
+      letter-spacing: 0.2em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Content Container — Max 1152px, PAGE-X 40px on desktop */
+    .ds-container {
+      width: 100%;
+      max-width: var(--content-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    @media (min-width: 640px) {
+      .ds-container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .ds-container {
+        padding-left: var(--page-x);
+        padding-right: var(--page-x);
+      }
+    }
+
+    .ds-section-pad {
+      padding-top: var(--section-y);
+      padding-bottom: var(--section-y);
+    }
+
+    /* =====================================================================
+       COMPONENT LIBRARY — SHEET 02 / COMPONENTS
+    ===================================================================== */
+
+    /* 01 // BUTTONS */
+    .ds-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--caution);
+      color: var(--ink);
+      border: 2px solid var(--caution);
+      padding: 12px 22px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 16px;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .ds-btn-primary.on-light {
+      border-color: var(--ink);
+    }
+    .ds-btn-primary:hover:not(:disabled) {
+      background-color: var(--ink);
+      color: var(--caution);
+      border-color: var(--ink);
+    }
+    .ds-btn-primary.on-dark:hover:not(:disabled) {
+      background-color: var(--ink);
+      color: var(--caution);
+      border-color: var(--caution);
+    }
+    .ds-btn-primary:disabled,
+    .ds-btn-primary.is-disabled {
+      background-color: var(--muted);
+      color: #F4F4F0;
+      border-color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .ds-btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background-color: var(--pure);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+    .ds-btn-icon:hover {
+      background-color: var(--ink);
+      color: var(--caution);
+    }
+    .ds-btn-icon.on-dark {
+      background-color: var(--carbon);
+      color: var(--paper);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .ds-btn-icon.on-dark:hover {
+      background-color: var(--caution);
+      color: var(--ink);
+      border-color: var(--caution);
+    }
+
+    .ds-btn-with-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--ink);
+      color: var(--pure);
+      border: 2px solid var(--ink);
+      padding: 12px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .ds-btn-with-icon .btn-arrow {
+      color: var(--caution);
+      transition: color 0.18s ease;
+    }
+    .ds-btn-with-icon:hover {
+      background-color: var(--caution);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .ds-btn-with-icon:hover .btn-arrow {
+      color: var(--ink);
+    }
+    .ds-btn-with-icon.on-dark {
+      background-color: var(--carbon);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .ds-btn-with-icon.on-dark:hover {
+      background-color: var(--caution);
+      color: var(--ink);
+      border-color: var(--caution);
+    }
+
+    /* 02 // CARDS */
+    .ds-card-elevated {
+      background-color: var(--pure);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 24px;
+    }
+    .ds-card-action {
+      background-color: var(--pure);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 24px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .ds-card-action:hover {
+      background-color: var(--ink);
+      color: var(--pure);
+    }
+    .ds-card-action:hover .card-meta-ink {
+      color: var(--caution);
+    }
+    .ds-card-action:hover .card-body-muted {
+      color: rgba(244, 244, 240, 0.78);
+    }
+    .ds-card-action:hover .card-cta-tag {
+      background-color: var(--caution);
+      color: var(--ink);
+      border-color: var(--caution);
+    }
+
+    .ds-card-interactive {
+      position: relative;
+      background-color: var(--carbon);
+      color: var(--pure);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      padding: 24px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ds-card-interactive:hover {
+      border-color: var(--caution);
+      background-color: var(--ink);
+    }
+
+    .ds-card-interactive-2 {
+      position: relative;
+      background-color: var(--carbon);
+      color: var(--pure);
+      border: 2px solid rgba(255, 214, 0, 0.45);
+      padding: 24px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ds-card-interactive-2:hover {
+      border-color: var(--caution);
+      background-color: var(--ink);
+    }
+
+    /* 03 // ACCORDIONS (Strict '+' -> '−' disclosure toggle) */
+    details.ds-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    details.ds-accordion summary {
+      list-style: none;
+    }
+    details.ds-accordion .acc-icon-minus {
+      display: none;
+    }
+    details.ds-accordion[open] .acc-icon-plus {
+      display: none;
+    }
+    details.ds-accordion[open] .acc-icon-minus {
+      display: inline-block;
+    }
+    /* Light Accordion */
+    details.ds-accordion-light {
+      border: 2px solid var(--ink);
+      background-color: var(--pure);
+    }
+    details.ds-accordion-light[open] > summary {
+      background-color: var(--pure);
+      border-bottom: 2px solid var(--ink);
+    }
+    details.ds-accordion-light .acc-body {
+      background-color: var(--paper);
+      border-left: 4px solid var(--caution);
+    }
+    /* Dark Accordion (used inside dark sections like #analysis) */
+    details.ds-accordion-dark {
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      background-color: var(--carbon);
+    }
+    details.ds-accordion-dark[open] {
+      border-color: var(--caution);
+    }
+    details.ds-accordion-dark[open] > summary {
+      border-bottom: 2px solid rgba(255, 214, 0, 0.35);
+      background-color: var(--ink);
+    }
+
+    /* 04 // TABS (Dark active bg + White text + 4px Yellow bottom underline) */
+    .ds-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background-color: var(--pure);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .ds-tab:hover:not(.is-active) {
+      background-color: var(--paper);
+    }
+    .ds-tab.is-active {
+      background-color: var(--ink);
+      color: var(--pure);
+      border-color: var(--ink);
+      border-bottom: 4px solid var(--caution);
+      padding-bottom: 8px;
+    }
+    /* Dark-context Tab variant (e.g. Wireframes toolbar on carbon) */
+    .ds-tab-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      background-color: var(--pure);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .ds-tab-dark:hover:not(.is-active) {
+      background-color: var(--paper);
+    }
+    .ds-tab-dark.is-active {
+      background-color: var(--ink);
+      color: var(--pure);
+      border-color: rgba(255, 255, 255, 0.25);
+      border-bottom: 4px solid var(--caution);
+      padding-bottom: 7px;
+    }
+
+    /* =====================================================================
+       LEFT RAIL SLIDING ACTIVE OVERLAY
+    ===================================================================== */
+    #nav-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background-color: #FFD600;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .rail-nav-item {
+      position: relative;
+      z-index: 1;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      color: rgba(244, 244, 240, 0.74);
+      transition: color 0.2s ease;
+    }
+    .rail-nav-item:hover {
+      color: #FFD600;
+    }
+    .rail-nav-item.active {
+      color: #0D0E10 !important;
+      font-weight: 700;
+    }
+    .rail-nav-item.active svg {
+      stroke: #0D0E10 !important;
+    }
+
+    /* Pulsing Telemetry Square */
+    @keyframes pulseSquare {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .pulse-sq {
+      animation: pulseSquare 1.6s infinite ease-in-out;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Compare Slider */
+    #wf-compare-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0E10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFD600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-caution selection:text-ink">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[100] hidden items-center gap-3 bg-ink text-pure border-2 border-caution px-4 py-3 type-mono-sm uppercase chamfer-sm">
+    <span class="w-2.5 h-2.5 bg-caution inline-block"></span>
+    <span id="toast-msg">Email copied to clipboard</span>
+  </div>
+
+  <!-- DESKTOP LEFT-RAIL SIDEBAR (lg+ >=1024px, fixed 240px) -->
+  <aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 bottom-0 w-[240px] bg-ink text-paper border-r-2 border-carbon z-50 select-none">
+    <!-- Vertical Yellow Scroll Progress Track along inner right edge -->
+    <div class="absolute right-0 top-0 bottom-0 w-[3px] bg-white/10">
+      <div id="rail-progress-bar" class="w-full bg-caution" style="height: 0%;"></div>
+    </div>
+
+    <!-- Top Brand Lockup -->
+    <div class="overflow-y-auto">
+      <div class="p-4 border-b border-white/15 flex items-center gap-3">
+        <div class="w-10 h-10 bg-caution flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" aria-hidden="true">
+            <path d="M5 27L12 9H16L20 27H16.5L15.6 22.5H10.4L9.2 27H5ZM11.1 19.5H15L13.3 11.8L11.1 19.5Z" fill="#0D0E10"/>
+            <path d="M22 9H28V22.5C28 25.5 26 27 23 27H20.5V23.8H22.6C23.9 23.8 24.4 23.2 24.4 21.8V12.2H22V9Z" fill="#0D0E10"/>
+            <rect x="2" y="2" width="4" height="4" fill="#0D0E10"/>
+            <rect x="30" y="30" width="4" height="4" fill="#0D0E10"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-sm tracking-wider text-pure">AULIA JAZMI</div>
+          <div class="type-mono-xs text-caution mt-0.5">UI/UX // 2026</div>
+        </div>
+      </div>
+
+      <!-- Center Vertical Navigation Stack with Sliding Active Overlay -->
+      <nav id="desktop-nav" class="relative mt-2 flex flex-col" aria-label="Primary Portfolio Navigation">
+        <div id="nav-overlay" style="transform: translateY(0px);"></div>
+
+        <a href="#home" data-section="home" class="rail-nav-item active type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7.5L8 2l6 5.5V14H9.5V9.5h-3V14H2V7.5z"/></svg>
+          <span>HOME</span>
+        </a>
+        <a href="#profile" data-section="profile" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="8" height="6"/><path d="M2 14v-2l3-2h6l3 2v2"/></svg>
+          <span>00 // PROFILE</span>
+        </a>
+        <a href="#kawanseni" data-section="kawanseni" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l6 3.5v7L8 15l-6-3.5v-7L8 1z"/><path d="M8 1v14M2 4.5l6 3.5 6-3.5"/></svg>
+          <span>01 // KAWANSENI</span>
+        </a>
+        <a href="#research" data-section="research" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+          <span>02 // RESEARCH</span>
+        </a>
+        <a href="#survey" data-section="survey" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 13h12M4 13V7M8 13V3M12 13V9"/></svg>
+          <span>03 // SURVEY</span>
+        </a>
+        <a href="#analysis" data-section="analysis" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h8M2 12h10"/></svg>
+          <span>04 // ANALYSIS</span>
+        </a>
+        <a href="#personas" data-section="personas" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 13c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11.5 9c1.8 0 3 1 3 3"/></svg>
+          <span>05 // PERSONAS</span>
+        </a>
+        <a href="#prioritization" data-section="prioritization" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M8 2v12M2 2h12v12H2z"/></svg>
+          <span>06 // MATRIX</span>
+        </a>
+        <a href="#wireframes" data-section="wireframes" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="11"/><path d="M1.5 6h13M6 6v7.5"/></svg>
+          <span>07 // WIREFRAMES</span>
+        </a>
+        <a href="#bacaanku" data-section="bacaanku" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13"/><path d="M7 12h2"/></svg>
+          <span>08 // BACAANKU</span>
+        </a>
+        <a href="#system" data-section="system" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12"/><path d="M2 6h12M6 6v8"/></svg>
+          <span>09 // SYSTEM</span>
+        </a>
+        <a href="#contact" data-section="contact" class="rail-nav-item type-label-md">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="10"/><path d="M1.5 3.5L8 8.5l6.5-5"/></svg>
+          <span>10 // CONTACT</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Scroll Telemetry + Bottom Utility Frame -->
+    <div class="border-t border-white/15 shrink-0">
+      <div class="px-4 py-3 border-b border-white/10">
+        <div class="flex items-center justify-between type-mono-xs text-white/70">
+          <span id="telemetry-sec">[SEC // 00]</span>
+          <span id="telemetry-pct" class="text-caution font-bold">0%</span>
+        </div>
+        <div class="w-full h-1 bg-white/10 mt-2">
+          <div id="telemetry-bar" class="h-full bg-caution" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- EN / ID Language Toggle -->
+      <div class="px-4 py-2.5 flex items-center justify-between border-b border-white/10">
+        <span class="type-mono-xs text-white/50">LANG</span>
+        <div class="flex border border-white/25">
+          <button type="button" onclick="setLang('en')" id="btn-lang-en" class="px-2.5 py-1 type-mono-xs font-bold bg-caution text-ink">EN</button>
+          <button type="button" onclick="setLang('id')" id="btn-lang-id" class="px-2.5 py-1 type-mono-xs text-paper/70 hover:text-pure">ID</button>
+        </div>
+      </div>
+
+      <!-- Quick Action Rows -->
+      <div class="px-4 py-2 border-b border-white/10 flex flex-col gap-1">
+        <button type="button" onclick="copyText('aulia.jazmi@gmail.com')" class="w-full flex items-center justify-between py-1.5 type-mono-xs text-paper/80 hover:text-caution transition-colors">
+          <span class="flex items-center gap-2">
+            <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>
+            COPY EMAIL
+          </span>
+          <span class="text-caution">[↵]</span>
+        </button>
+        <a href="https://linkedin.com/in/aulia-jazmi-9171a8242" target="_blank" rel="noopener" class="w-full flex items-center justify-between py-1.5 type-mono-xs text-paper/80 hover:text-caution transition-colors">
+          <span class="flex items-center gap-2">
+            <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6v7M3 3.5v.5M7 13V6M7 9c0-2 1.5-3 3-3s3 1 3 3v4"/></svg>
+            LINKEDIN
+          </span>
+          <span class="text-caution">↗</span>
+        </a>
+      </div>
+
+      <!-- Bottom Primary CTA (Components.png BUTTON-PRIMARY default yellow -> hover ink) -->
+      <div class="p-3">
+        <a href="#kawanseni" class="ds-btn-primary on-dark w-full justify-between !py-3 !px-3.5 uppercase">
+          <span class="flex items-center gap-2">
+            <svg class="w-3.5 h-2.5" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+              <polygon points="0,0 6,6 0,12"/>
+              <polygon points="6,0 12,6 6,12"/>
+              <polygon points="12,0 18,6 12,12"/>
+            </svg>
+            <span class="type-label-md">Start Case Study</span>
+          </span>
+          <span>↓</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MOBILE/TABLET STICKY TOP HEADER (<1024px, exact 56px height) -->
+  <header class="lg:hidden sticky top-0 z-50 bg-ink text-paper border-b-2 border-caution px-4 h-[56px] flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2.5">
+      <div class="w-8 h-8 bg-caution flex items-center justify-center">
+        <span class="font-display font-bold text-xs text-ink">AJ</span>
+      </div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-xs tracking-wider text-pure">AULIA JAZMI</div>
+        <div class="type-mono-xs text-caution !text-[9px]">UI/UX // 2026</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="flex border border-white/25">
+        <button type="button" onclick="setLang('en')" id="m-btn-lang-en" class="px-2 py-1 type-mono-xs font-bold bg-caution text-ink">EN</button>
+        <button type="button" onclick="setLang('id')" id="m-btn-lang-id" class="px-2 py-1 type-mono-xs text-paper/70">ID</button>
+      </div>
+      <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" class="w-9 h-9 border-2 border-caution flex items-center justify-center text-caution">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT DRAWER (<1024px) -->
+  <div id="mobile-drawer" class="lg:hidden fixed inset-0 z-[60] hidden" aria-modal="true" role="dialog">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-ink/85"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-ink text-paper border-r-2 border-caution flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="p-4 border-b border-white/15 flex items-center justify-between h-[56px]">
+          <span class="type-mono-sm text-caution">[NAV // MENU]</span>
+          <button type="button" id="mobile-drawer-close" aria-label="Close navigation menu" class="w-8 h-8 border-2 border-white/25 text-paper flex items-center justify-center font-mono text-sm hover:border-caution hover:text-caution">✕</button>
+        </div>
+        <nav class="flex flex-col divide-y divide-white/10 type-label-md">
+          <a href="#home" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>HOME</span><span>›</span></a>
+          <a href="#profile" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>00 // PROFILE</span><span>›</span></a>
+          <a href="#kawanseni" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>01 // KAWANSENI</span><span>›</span></a>
+          <a href="#research" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>02 // RESEARCH</span><span>›</span></a>
+          <a href="#survey" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>03 // SURVEY</span><span>›</span></a>
+          <a href="#analysis" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>04 // ANALYSIS</span><span>›</span></a>
+          <a href="#personas" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>05 // PERSONAS</span><span>›</span></a>
+          <a href="#prioritization" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>06 // MATRIX</span><span>›</span></a>
+          <a href="#wireframes" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>07 // WIREFRAMES</span><span>›</span></a>
+          <a href="#bacaanku" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>08 // BACAANKU</span><span>›</span></a>
+          <a href="#system" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>09 // SYSTEM</span><span>›</span></a>
+          <a href="#contact" class="mobile-nav-link px-5 py-3.5 flex items-center justify-between hover:bg-caution hover:text-ink"><span>10 // CONTACT</span><span>›</span></a>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-white/15 space-y-2">
+        <button type="button" onclick="copyText('aulia.jazmi@gmail.com')" class="ds-btn-primary on-dark w-full uppercase type-label-md">COPY EMAIL</button>
+        <a href="https://linkedin.com/in/aulia-jazmi-9171a8242" target="_blank" rel="noopener" class="ds-btn-with-icon on-dark w-full"><span>LINKEDIN</span><span class="btn-arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="lg:ml-[240px] w-full lg:w-[calc(100%-240px)]">
+
+    <!-- ========================================== -->
+    <!-- SECTION: #home (HERO — SHEET 00)           -->
+    <!-- ========================================== -->
+    <section id="home" data-sec-code="00" class="light-surface relative bg-paper grid-light border-b-2 border-ink overflow-hidden min-h-[90vh] flex flex-col justify-between">
+      <!-- Industrial Sheet Header Strip (Foundations.png / Components.png) -->
+      <div class="bg-ink text-paper border-b-2 border-ink">
+        <div class="ds-container py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="type-mono-xs text-caution">AJ / 2026 // INDUSTRIAL BLUEPRINT</div>
+          <div class="type-mono-xs text-paper/75">SHEET 00 / UI &amp; UX PORTFOLIO</div>
+        </div>
+        <div class="hazard-tick-bar"></div>
+      </div>
+
+      <!-- Decorative Vertical Crosshair Rail -->
+      <div class="hidden xl:flex flex-col items-center absolute right-4 top-24 text-ink/25 crosshair-rail" aria-hidden="true">
+        <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
+      </div>
+
+      <!-- Giant Hollow Outlined Background Watermark -->
+      <div id="hero-watermark" class="watermark-light absolute -bottom-6 left-2 lg:left-8 text-[17vw] lg:text-[13vw] leading-none tracking-tighter uppercase" aria-hidden="true">
+        PORTFOLIO
+      </div>
+
+      <!-- Main Hero Content -->
+      <div class="relative z-10 ds-container py-12 lg:py-16">
+        <!-- Corner Annotation Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-3 border-b-2 border-ink/20">
+          <div class="inline-flex items-center gap-2 bg-ink text-caution px-3 py-1.5 type-label-md chamfer-sm">
+            <span class="w-2 h-2 bg-caution pulse-sq"></span>
+            PORTFOLIO // 2026 // UI &amp; UX DESIGN
+          </div>
+          <div class="type-mono-sm text-ink/60 flex items-center gap-4">
+            <span>[REC]</span>
+            <span>[SYS.2026]</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-center">
+          <!-- Left Text Column -->
+          <div class="lg:col-span-7 min-w-0">
+            <h1 class="type-display-xl text-ink">
+              AULIA JAZMI<br />
+              <span class="inline-block max-w-full bg-caution px-2.5 py-0.5 mt-1.5 border-2 border-ink">KUSUMAJATI</span>
+            </h1>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <span data-i18n="hero_role" class="type-headline-sm text-ink">UI/UX Designer &amp; Researcher</span>
+              <span class="text-ink/30 font-mono">|</span>
+              <span class="type-label-md bg-ink text-pure px-2.5 py-1">DESIGNER × DEVELOPER × PRODUCER</span>
+            </div>
+
+            <p data-i18n="hero_desc" class="mt-5 type-body-lg text-ink/85 max-w-2xl">
+              Turning raw user research, interview insights, and low-fidelity flows into clear, trustworthy digital products — anchored by KawanSeni, a curated art commission &amp; marketplace ecosystem.
+            </p>
+
+            <!-- Button System (Components.png 01 // ACTIONS) -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#kawanseni" class="ds-btn-primary on-light">
+                <span data-i18n="cta_start">Start Case Study</span>
+                <span>↓</span>
+              </a>
+              <a href="#wireframes" class="ds-btn-with-icon">
+                <span data-i18n="cta_wireframes">Jump to Wireframes</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <button type="button" onclick="copyText('aulia.jazmi@gmail.com')" class="ds-btn-icon" title="Copy email (aulia.jazmi@gmail.com)" aria-label="Copy email address">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Reticle + Figma Flow Node Motif -->
+          <div class="lg:col-span-5">
+            <div class="bracket-card bracket-dark bg-carbon text-paper border-2 border-ink p-4">
+              <div class="flex items-center justify-between border-b border-white/15 pb-2 mb-3 type-mono-xs text-paper/65">
+                <span>NODE_GRAPH // FIGMA_SYS</span>
+                <span class="bg-caution text-ink px-1.5 py-0.5 font-bold">LIVE</span>
+              </div>
+              <svg viewBox="0 0 360 220" class="w-full h-auto" fill="none" aria-label="Decorative UI/UX Flow Node Diagram">
+                <!-- Technical corner reticle frame (Foundations header motif) -->
+                <path d="M6 18V6H18M342 6H354V18M354 202V214H342M18 214H6V202" stroke="#FFD600" stroke-width="1.5" opacity="0.65"/>
+                <!-- Subtle grid dots -->
+                <path d="M10 110H350M180 10V210" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 5"/>
+                <!-- Connector Lines -->
+                <path d="M90 55 H140 V110 H185" stroke="#F4F4F0" stroke-width="2" />
+                <path d="M140 110 V165 H185" stroke="#F4F4F0" stroke-width="1.5" stroke-dasharray="4 4" />
+                <path d="M275 110 H310" stroke="#FFD600" stroke-width="3" />
+                <!-- Node 1 -->
+                <rect x="12" y="32" width="78" height="46" fill="#0D0E10" stroke="#F4F4F0" stroke-width="1.5"/>
+                <rect x="12" y="32" width="78" height="10" fill="#FFD600"/>
+                <text x="20" y="59" fill="#FFFFFF" font-family="JetBrains Mono" font-size="9" font-weight="700">RESEARCH</text>
+                <text x="20" y="70" fill="#FFD600" font-family="JetBrains Mono" font-size="7">n=20 // 16Q</text>
+                <!-- Node 2 -->
+                <rect x="185" y="88" width="90" height="44" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+                <rect x="185" y="88" width="10" height="44" fill="#FFD600"/>
+                <text x="202" y="108" fill="#0D0E10" font-family="JetBrains Mono" font-size="9" font-weight="700">ESCROW</text>
+                <text x="202" y="121" fill="#6B6E75" font-family="JetBrains Mono" font-size="7">TRUST FLOW</text>
+                <!-- Node 3 -->
+                <rect x="185" y="146" width="90" height="40" fill="#0D0E10" stroke="#FFD600" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="197" y="169" fill="#FFD600" font-family="JetBrains Mono" font-size="8" font-weight="700">ZERO AI ZONE</text>
+                <!-- End Square -->
+                <rect x="310" y="96" width="28" height="28" fill="#FFD600" stroke="#0D0E10" stroke-width="2"/>
+                <path d="M318 110l4 4 8-8" stroke="#0D0E10" stroke-width="2"/>
+                <!-- Cursor Badges -->
+                <g transform="translate(88, 125)">
+                  <path d="M0 0L12 5L6 7L4 13L0 0Z" fill="#F4F4F0"/>
+                  <rect x="10" y="10" width="60" height="16" fill="#0D0E10" stroke="#FFD600" stroke-width="1"/>
+                  <text x="16" y="21" fill="#FFD600" font-family="JetBrains Mono" font-size="8" font-weight="700">Designer</text>
+                </g>
+                <g transform="translate(230, 32)">
+                  <path d="M0 0L12 5L6 7L4 13L0 0Z" fill="#FFD600" stroke="#0D0E10" stroke-width="1"/>
+                  <rect x="10" y="10" width="64" height="16" fill="#FFD600" stroke="#0D0E10" stroke-width="1"/>
+                  <text x="15" y="21" fill="#0D0E10" font-family="JetBrains Mono" font-size="8" font-weight="700">Developer</text>
+                </g>
+                <g transform="translate(20, 175)">
+                  <path d="M0 0L12 5L6 7L4 13L0 0Z" fill="#FFFFFF" stroke="#0D0E10" stroke-width="1.2"/>
+                  <rect x="10" y="10" width="58" height="16" fill="#FFFFFF" stroke="#0D0E10" stroke-width="1.2"/>
+                  <text x="16" y="21" fill="#0D0E10" font-family="JetBrains Mono" font-size="8" font-weight="700">Producer</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter Preview Cards (Components.png: CARD-INTERACTIVE & CARD-INTERACTIVE-2) -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a href="#kawanseni" class="ds-card-interactive bracket-card bracket-yellow-tr group block">
+            <div class="flex items-center justify-between">
+              <span class="type-label-xs text-caution">EXPLORATION // 01</span>
+              <span class="type-mono-sm text-paper/70 group-hover:text-caution">↗</span>
+            </div>
+            <h2 class="mt-3 type-headline-md text-pure">KawanSeni</h2>
+            <p class="mt-1.5 type-body-sm text-paper/75">Commission &amp; Marketplace UI/UX, Research &amp; Wireframes</p>
+            <div class="mt-4 pt-3 border-t border-white/15 type-label-xs text-caution">EXPLORE PROJECT →</div>
+          </a>
+
+          <a href="#bacaanku" class="ds-card-interactive-2 bracket-card bracket-yellow-dual group block">
+            <div class="flex items-center justify-between">
+              <span class="type-label-xs text-caution">COMPARISON // 08</span>
+              <span class="type-mono-sm text-paper/70 group-hover:text-caution">↗</span>
+            </div>
+            <h2 class="mt-3 type-headline-md text-pure">BacaanKu</h2>
+            <p class="mt-1.5 type-body-sm text-paper/75">Digital Bookstore &amp; Reading App UI Concept</p>
+            <div class="mt-4 pt-3 border-t border-white/15 type-label-xs text-caution">VIEW SCREENS →</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Thin Hazard Band -->
+      <div class="w-full h-1.5 hazard-stripe-thin"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #profile (00 // PROFILE)          -->
+    <!-- ========================================== -->
+    <section id="profile" data-sec-code="00" class="light-surface relative bg-pure border-b-2 border-ink ds-section-pad">
+      <div class="ds-container">
+        <!-- Section Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4 mb-10">
+          <div>
+            <span class="type-label-md bg-ink text-caution px-2.5 py-1 inline-block">00 // PROFILE &amp; TOOLKIT</span>
+            <h2 data-i18n="profile_title" class="mt-3 type-headline-lg text-ink uppercase">Designer Dossier</h2>
+          </div>
+          <div class="type-mono-sm border-2 border-ink px-3 py-1.5 bg-paper">ID // EN // JP</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Bio + Direct Contact -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-caution border-2 border-ink type-label-md text-ink">UI/UX Designer</span>
+              <span class="px-3 py-1 bg-ink text-pure border-2 border-ink type-label-md">User Researcher</span>
+              <span class="px-3 py-1 bg-paper border-2 border-ink type-label-md text-ink">Visual Narrative</span>
+            </div>
+
+            <div class="ds-card-elevated bracket-card bracket-dark bg-paper">
+              <div class="type-label-xs text-muted mb-2">BIO // OVERVIEW</div>
+              <p data-i18n="profile_bio" class="type-body-md text-ink/90">
+                A graduate of Diponegoro University with experience in crafting visual narratives as a videographer and animator, utilizing design tools such as Adobe Photoshop, Adobe Illustrator, After Effects, and Blender. Following a UI/UX bootcamp, I have further developed my skills in conducting user research and designing with Figma. I am highly enthusiastic about applying my creative problem-solving abilities to user research and the design of accessible products.
+              </p>
+            </div>
+
+            <!-- Direct Contact -->
+            <div class="border-2 border-ink bg-pure">
+              <div class="bg-ink text-caution px-4 py-2.5 type-label-md" data-i18n="direct_contact">Direct Contact</div>
+              <div class="divide-y-2 divide-ink/15">
+                <a href="tel:085877319469" class="flex items-center justify-between px-4 py-3.5 type-mono-md hover:bg-caution transition-colors">
+                  <span>TEL // 085877319469</span>
+                  <span>↗</span>
+                </a>
+                <button type="button" onclick="copyText('aulia.jazmi@gmail.com')" class="w-full flex items-center justify-between px-4 py-3.5 type-mono-md hover:bg-caution transition-colors text-left">
+                  <span>EMAIL // aulia.jazmi@gmail.com</span>
+                  <span class="bg-ink text-caution px-2 py-0.5 type-label-xs">[COPY]</span>
+                </button>
+                <a href="https://linkedin.com/in/aulia-jazmi-9171a8242" target="_blank" rel="noopener" class="flex items-center justify-between px-4 py-3.5 type-mono-md hover:bg-caution transition-colors">
+                  <span class="break-all">linkedin.com/in/aulia-jazmi-9171a8242</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Education, Languages, Skills -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <!-- Education -->
+            <div class="border-2 border-ink bg-pure">
+              <div class="bg-caution text-ink px-4 py-2 border-b-2 border-ink type-label-md">EDUCATION</div>
+              <div class="p-5">
+                <div class="type-mono-sm text-muted">Aug 2015 – Jun 2020</div>
+                <div class="type-title-md text-ink mt-1.5 !text-lg">Diponegoro University</div>
+                <div class="type-body-sm text-ink/80 mt-0.5">Bachelor's Degree in Japanese Language and Culture</div>
+              </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="border-2 border-ink bg-pure">
+              <div class="bg-ink text-pure px-4 py-2 type-label-md">LANGUAGES</div>
+              <div class="grid grid-cols-3 divide-x-2 divide-ink/15">
+                <div class="p-3 text-center">
+                  <div class="font-display font-bold text-sm">Bahasa ID</div>
+                  <div class="type-mono-xs text-muted mt-0.5">Native</div>
+                </div>
+                <div class="p-3 text-center">
+                  <div class="font-display font-bold text-sm">English</div>
+                  <div class="type-mono-xs text-muted mt-0.5">Fluent</div>
+                </div>
+                <div class="p-3 text-center">
+                  <div class="font-display font-bold text-sm">Japanese</div>
+                  <div class="type-mono-xs text-muted mt-0.5">Conversational</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Technical Skills -->
+            <div class="border-2 border-ink bg-paper p-4">
+              <div class="type-label-md mb-3 border-b-2 border-ink/15 pb-1.5">Technical Skills</div>
+              <div class="flex flex-wrap gap-1.5 type-mono-sm">
+                <span class="px-2.5 py-1 bg-pure border-2 border-ink">Figma</span>
+                <span class="px-2.5 py-1 bg-pure border-2 border-ink">Adobe Photoshop</span>
+                <span class="px-2.5 py-1 bg-pure border-2 border-ink">Adobe Illustrator</span>
+                <span class="px-2.5 py-1 bg-pure border-2 border-ink">Clip Studio Paint</span>
+                <span class="px-2.5 py-1 bg-pure border-2 border-ink">Blender</span>
+                <span class="px-2.5 py-1 bg-ink text-caution border-2 border-ink">Researching</span>
+                <span class="px-2.5 py-1 bg-ink text-caution border-2 border-ink">Prototyping</span>
+                <span class="px-2.5 py-1 bg-ink text-caution border-2 border-ink">Wireframing</span>
+              </div>
+            </div>
+
+            <!-- Soft Skills -->
+            <div class="border-2 border-ink bg-pure p-4">
+              <div class="type-label-md mb-3 border-b-2 border-ink/15 pb-1.5">Soft Skills</div>
+              <div class="flex flex-wrap gap-1.5 type-mono-xs">
+                <span class="px-2 py-1 bg-paper border border-ink/35">Critical Thinking</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Analytical Thinking</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Problem Solving</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Communication</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Attention to Detail</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Creative</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Adaptive</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Innovative</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Self-Learning</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Interpersonal</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Curiosity</span>
+                <span class="px-2 py-1 bg-paper border border-ink/35">Resourcefulness &amp; Determination</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #kawanseni (01 // FLAGSHIP)       -->
+    <!-- ========================================== -->
+    <section id="kawanseni" data-sec-code="01" class="relative bg-ink text-paper grid-dark border-b-2 border-caution overflow-hidden">
+      <div class="w-full h-3 hazard-stripe"></div>
+      <div class="hazard-tick-bar"></div>
+
+      <!-- Giant Hollow "01" -->
+      <div class="watermark-dark absolute right-4 top-10 text-[24vw] lg:text-[18vw] leading-none" aria-hidden="true">01</div>
+
+      <div class="relative z-10 ds-container ds-section-pad">
+        <div class="inline-flex items-center gap-2 bg-caution text-ink px-3 py-1 type-label-md chamfer-sm">
+          FLAGSHIP CASE STUDY
+        </div>
+
+        <h2 class="mt-4 type-display-lg text-pure uppercase">KawanSeni</h2>
+        <p class="mt-2 type-headline-sm text-caution font-medium">"Rumah bagi Artist. Ruang bagi Art Enthusiast."</p>
+
+        <p data-i18n="ks_summary" class="mt-6 type-body-md text-paper/85 max-w-3xl">
+          KawanSeni is a digital art commission platform and online marketplace connecting Indonesian digital and traditional artists with clients in one integrated ecosystem. It replaces fragmented manual social media workflows with structured discovery filters, escrow protection, digital contracts, real-time progress tracking, and a strict Zero AI Zone.
+        </p>
+
+        <!-- Meta Row -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 border-2 border-white/25 bg-carbon divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-white/20 type-mono-sm">
+          <div class="p-4"><span class="text-caution block type-label-xs mb-1">ROLE</span>UI/UX Designer &amp; Researcher</div>
+          <div class="p-4"><span class="text-caution block type-label-xs mb-1">SCOPE</span>End-to-End Case Study (P.04–P.18)</div>
+          <div class="p-4"><span class="text-caution block type-label-xs mb-1">PLATFORM</span>Web Desktop + Marketplace</div>
+        </div>
+
+        <!-- 4 Pillar Cards (Components.png CARD-INTERACTIVE & CARD-INTERACTIVE-2) -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <div class="ds-card-interactive bracket-card bracket-yellow-tr">
+            <div class="type-label-xs text-caution mb-2">PILLAR // 01</div>
+            <h3 class="type-title-md text-pure">Verified Creators</h3>
+            <p class="mt-2 type-body-xs text-paper/75">Curated artist onboarding &amp; verified portfolios so clients commission with confidence.</p>
+          </div>
+          <div class="ds-card-interactive bracket-card bracket-yellow-tr">
+            <div class="type-label-xs text-caution mb-2">PILLAR // 02</div>
+            <h3 class="type-title-md text-pure">Safe &amp; Sound (Escrow)</h3>
+            <p class="mt-2 type-body-xs text-paper/75">Neutral escrow holds payment until work is delivered — protecting both artists and clients from ghosting.</p>
+          </div>
+          <div class="ds-card-interactive bracket-card bracket-yellow-tr">
+            <div class="type-label-xs text-caution mb-2">PILLAR // 03</div>
+            <h3 class="type-title-md text-pure">Digital &amp; Physical Art</h3>
+            <p class="mt-2 type-body-xs text-paper/75">Unified marketplace supporting digital illustrations, animation, clay crafts, prints, and 3D statues.</p>
+          </div>
+          <div class="ds-card-interactive-2 bracket-card bracket-yellow-dual">
+            <div class="type-label-xs text-caution mb-2">PILLAR // 04</div>
+            <h3 class="type-title-md text-caution">Zero AI Zone</h3>
+            <p class="mt-2 type-body-xs text-paper/85">Real art by real humans. Dedicated space protecting authenticity against generative AI concerns.</p>
+          </div>
+        </div>
+
+        <!-- Quick TOC Links -->
+        <div class="mt-10 pt-6 border-t border-white/15 flex flex-wrap gap-2 type-label-md">
+          <a href="#research" class="px-3 py-2 border-2 border-white/25 hover:border-caution hover:text-caution transition-colors">02 Research</a>
+          <a href="#survey" class="px-3 py-2 border-2 border-white/25 hover:border-caution hover:text-caution transition-colors">03 Survey</a>
+          <a href="#analysis" class="px-3 py-2 border-2 border-white/25 hover:border-caution hover:text-caution transition-colors">04 Analysis</a>
+          <a href="#personas" class="px-3 py-2 border-2 border-white/25 hover:border-caution hover:text-caution transition-colors">05 Personas &amp; Journey</a>
+          <a href="#prioritization" class="px-3 py-2 border-2 border-white/25 hover:border-caution hover:text-caution transition-colors">06 Matrix &amp; Flow</a>
+          <a href="#wireframes" class="ds-btn-primary on-dark !py-2 !px-3.5 type-label-md">07 Low-Fi ↔ Hi-Fi Wireframes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #research (02 // AFFINITY)        -->
+    <!-- ========================================== -->
+    <section id="research" data-sec-code="02" class="light-surface relative bg-paper grid-light border-b-2 border-ink ds-section-pad">
+      <div class="ds-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4 mb-6">
+          <div>
+            <span class="type-label-md bg-ink text-caution px-2.5 py-1 inline-block">02 // INTERVIEW &amp; AFFINITY DIAGRAM</span>
+            <h2 data-i18n="research_title" class="mt-3 type-headline-lg text-ink uppercase">Verbatim Interview Insights</h2>
+          </div>
+          <div id="affinity-count" class="type-mono-md border-2 border-ink bg-pure px-3 py-1.5">SHOWING 16 / 16</div>
+        </div>
+
+        <p data-i18n="research_sub" class="type-body-md text-ink/85 max-w-3xl mb-6">
+          16 verbatim interview sticky notes from Artists (Seniman) and Clients (Klien) clustered into 7 key affinity themes. Filter by role or theme below.
+        </p>
+
+        <!-- ACCORDION-SINGLE (Components.png 03 // DISCLOSURE — Single Item Light) -->
+        <details class="ds-accordion ds-accordion-light mb-8">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="type-label-xs bg-ink text-caution px-2 py-0.5">METHOD</span>
+              <span data-i18n="acc_approach_title" class="type-title-md text-ink">Research approach</span>
+            </div>
+            <span class="font-mono text-xl font-bold text-ink shrink-0" aria-hidden="true">
+              <span class="acc-icon-plus">+</span>
+              <span class="acc-icon-minus">−</span>
+            </span>
+          </summary>
+          <div class="acc-body px-5 py-4 type-body-sm text-ink/85" data-i18n="acc_approach_body">
+            Use interviews, affinity mapping, and survey responses to synthesize recurring needs. In KawanSeni, 16 verbatim statements across Artists (Seniman) and Clients (Klien) were clustered into 7 core themes to inform the escrow, contract, discovery, and Zero AI pillars.
+          </div>
+        </details>
+
+        <!-- Role Filters using TABS-HORIZONTAL (Components.png 04 // NAVIGATION) -->
+        <div class="flex flex-wrap gap-2 mb-4" id="role-filters" role="tablist" aria-label="Filter interview insights by role">
+          <button type="button" role="tab" aria-selected="true" data-role="All" class="role-btn ds-tab is-active">All (16)</button>
+          <button type="button" role="tab" aria-selected="false" data-role="Artist" class="role-btn ds-tab">Artist / Seniman (8)</button>
+          <button type="button" role="tab" aria-selected="false" data-role="Client" class="role-btn ds-tab">Client / Klien (8)</button>
+        </div>
+
+        <!-- Theme Filters -->
+        <div class="flex flex-wrap gap-1.5 mb-8" id="theme-filters"></div>
+
+        <!-- Sticky Note Grid -->
+        <div id="affinity-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #survey (03 // SURVEY DATA)       -->
+    <!-- ========================================== -->
+    <section id="survey" data-sec-code="03" class="light-surface relative bg-pure border-b-2 border-ink ds-section-pad">
+      <div class="ds-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4 mb-6">
+          <div>
+            <span class="type-label-md bg-ink text-caution px-2.5 py-1 inline-block">03 // SURVEY DATA DASHBOARD</span>
+            <h2 data-i18n="survey_title" class="mt-3 type-headline-lg text-ink uppercase">Quantitative Survey Summary</h2>
+          </div>
+          <div class="inline-flex items-center gap-2 border-2 border-ink bg-caution px-3 py-1.5 type-label-md">
+            <span class="w-2 h-2 bg-ink pulse-sq"></span>
+            DATA SIMULASI // Latihan Analisis UI/UX Research (n = 20 Responden)
+          </div>
+        </div>
+
+        <!-- 5 KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
+          <div class="bracket-card bracket-dark bg-paper border-2 border-ink p-4">
+            <div class="type-label-xs text-muted">Total Responden</div>
+            <div class="kpi-num font-display font-bold text-3xl text-ink mt-1.5" data-target="20" data-decimals="0">0</div>
+            <div class="type-mono-xs text-ink/70 mt-1">Seniman &amp; Klien</div>
+          </div>
+          <div class="bracket-card bracket-dark bg-paper border-2 border-ink p-4">
+            <div class="type-label-xs text-muted">NPS Score</div>
+            <div class="kpi-num font-display font-bold text-3xl text-ink mt-1.5" data-target="5.0" data-decimals="1">0</div>
+            <div class="type-mono-xs text-ink/70 mt-1">Reported score</div>
+          </div>
+          <div class="bracket-card bracket-dark bg-paper border-2 border-ink p-4">
+            <div class="type-label-xs text-muted">Kepuasan Seniman</div>
+            <div class="font-display font-bold text-3xl text-ink mt-1.5"><span class="kpi-num" data-target="3.33" data-decimals="2">0</span><span class="type-mono-sm text-muted"> / 5</span></div>
+            <div class="type-mono-xs text-ink/70 mt-1">Current system</div>
+          </div>
+          <div class="bracket-card bracket-yellow-tr bg-ink text-pure border-2 border-ink p-4">
+            <div class="type-label-xs text-caution">Kemudahan Klien</div>
+            <div class="font-display font-bold text-3xl text-caution mt-1.5"><span class="kpi-num" data-target="2.08" data-decimals="2">0</span><span class="type-mono-sm text-paper/60"> / 5</span></div>
+            <div class="type-mono-xs text-paper/70 mt-1">Finding artists</div>
+          </div>
+          <div class="bracket-card bracket-dark bg-caution border-2 border-ink p-4 col-span-2 sm:col-span-1">
+            <div class="type-label-xs text-ink">Minat Pakai Platform</div>
+            <div class="font-display font-bold text-3xl text-ink mt-1.5"><span class="kpi-num" data-target="3.85" data-decimals="2">0</span><span class="type-mono-sm text-ink/70"> / 5</span></div>
+            <div class="type-mono-xs text-ink/80 mt-1">Adoption interest</div>
+          </div>
+        </div>
+
+        <!-- 3 Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+          <!-- CHART 01: Donut -->
+          <div class="ds-card-elevated flex flex-col justify-between !p-5">
+            <div>
+              <div class="type-label-xs bg-ink text-caution px-2 py-0.5 inline-block">CHART 01</div>
+              <h3 class="type-title-md mt-2">Distribusi Peran Responden</h3>
+            </div>
+            <div class="my-6 flex items-center justify-center">
+              <svg viewBox="0 0 180 180" class="w-44 h-44" role="img" aria-label="Donut chart distribusi peran responden">
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#F4F4F0" stroke-width="26"/>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#0D0E10" stroke-width="26" stroke-dasharray="221.17 402.12" stroke-dashoffset="0" transform="rotate(-90 90 90)"/>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#FFD600" stroke-width="26" stroke-dasharray="160.85 402.12" stroke-dashoffset="-221.17" transform="rotate(-90 90 90)"/>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#6B6E75" stroke-width="26" stroke-dasharray="20.1 402.12" stroke-dashoffset="-382.02" transform="rotate(-90 90 90)"/>
+                <text x="90" y="88" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="24" fill="#0D0E10">20</text>
+                <text x="90" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#6B6E75">RESPONDEN</text>
+              </svg>
+            </div>
+            <div class="space-y-2 type-mono-md border-t-2 border-ink/15 pt-3">
+              <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-3 h-3 bg-ink inline-block"></span>Klien</span><strong>55% (11)</strong></div>
+              <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-3 h-3 bg-caution border border-ink inline-block"></span>Seniman</span><strong>40% (8)</strong></div>
+              <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-3 h-3 bg-muted inline-block"></span>Keduanya</span><strong>5% (1)</strong></div>
+            </div>
+          </div>
+
+          <!-- CHART 02: Vertical Bars -->
+          <div class="ds-card-elevated flex flex-col justify-between !p-5">
+            <div>
+              <div class="type-label-xs bg-ink text-caution px-2 py-0.5 inline-block">CHART 02</div>
+              <h3 class="type-title-md mt-2">Distribusi Usia Responden</h3>
+              <div class="type-mono-xs text-muted mt-0.5">Age bracket (tahun)</div>
+            </div>
+            <div class="h-44 mt-6 flex items-end justify-between gap-3 border-b-2 border-ink px-2">
+              <div class="flex-1 flex flex-col items-center">
+                <span class="type-mono-md mb-1">5</span>
+                <div class="w-full bg-ink" style="height: 41.6%;"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center">
+                <span class="type-mono-md mb-1">12</span>
+                <div class="w-full bg-caution border-2 border-ink" style="height: 100%;"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center">
+                <span class="type-mono-md mb-1">2</span>
+                <div class="w-full bg-ink" style="height: 16.6%;"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center">
+                <span class="type-mono-md mb-1">1</span>
+                <div class="w-full bg-muted" style="height: 8.3%;"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 text-center type-mono-sm pt-2">
+              <span>16–20</span>
+              <span class="bg-caution px-1 border border-ink">21–25</span>
+              <span>26–30</span>
+              <span>31–40</span>
+            </div>
+          </div>
+
+          <!-- CHART 03: Horizontal Bars -->
+          <div class="ds-card-elevated flex flex-col justify-between !p-5">
+            <div>
+              <div class="type-label-xs bg-ink text-caution px-2 py-0.5 inline-block">CHART 03</div>
+              <h3 class="type-title-md mt-2">Platform Digital yang Digunakan</h3>
+            </div>
+            <div class="space-y-3 mt-5 type-mono-sm">
+              <div>
+                <div class="flex justify-between mb-1"><span>Instagram</span><strong>17 (94%)</strong></div>
+                <div class="w-full h-3 bg-paper border-2 border-ink/20"><div class="h-full bg-caution border-r-2 border-ink" style="width:94%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Twitter / X</span><strong>11 (61%)</strong></div>
+                <div class="w-full h-3 bg-paper border-2 border-ink/20"><div class="h-full bg-ink" style="width:61%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>WhatsApp</span><strong>8 (44%)</strong></div>
+                <div class="w-full h-3 bg-paper border-2 border-ink/20"><div class="h-full bg-ink" style="width:44%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Discord</span><strong>7 (39%)</strong></div>
+                <div class="w-full h-3 bg-paper border-2 border-ink/20"><div class="h-full bg-muted" style="width:39%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Facebook</span><strong>6 (33%)</strong></div>
+                <div class="w-full h-3 bg-paper border-2 border-ink/20"><div class="h-full bg-muted" style="width:33%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>TikTok</span><strong>2 (11%)</strong></div>
+                <div class="w-full h-3 bg-paper border-2 border-ink/20"><div class="h-full bg-ink/40" style="width:11%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #analysis (04 // ACCORDION-GROUP) -->
+    <!-- ========================================== -->
+    <section id="analysis" data-sec-code="04" class="relative bg-ink text-paper grid-dark border-b-2 border-caution ds-section-pad">
+      <div class="ds-container !max-w-[1024px]">
+        <div class="border-b-2 border-white/20 pb-4 mb-10">
+          <span class="type-label-md bg-caution text-ink px-2.5 py-1 inline-block">04 // KEY DATA FINDINGS</span>
+          <h2 data-i18n="analysis_title" class="mt-3 type-headline-lg text-pure uppercase">Tension → UX Solution Matrix</h2>
+        </div>
+
+        <!-- ACCORDION-GROUP (Components.png 03 // DISCLOSURE — strict '+' / '−') -->
+        <div class="space-y-4">
+          <details open class="ds-accordion ds-accordion-dark">
+            <summary class="cursor-pointer p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="type-label-xs bg-caution text-ink px-2 py-1 shrink-0">FINDING 01</span>
+                <span class="type-title-md text-pure">Ketiadaan Platform Lokal yang Terpusat</span>
+              </div>
+              <span class="font-mono text-xl font-bold text-caution shrink-0" aria-hidden="true">
+                <span class="acc-icon-plus">+</span>
+                <span class="acc-icon-minus">−</span>
+              </span>
+            </summary>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 border-2 border-white/15 bg-ink">
+                <div class="type-label-xs text-white/60 mb-1.5">PROBLEM</div>
+                <p class="type-body-sm text-paper/85">Artists rely on foreign sites or offline events, while clients don’t know where to find Indonesian creators reliably. Both sides experience the exact same market gap.</p>
+              </div>
+              <div class="p-4 bg-pure text-ink border-2 border-caution">
+                <div class="type-label-xs text-ink mb-1.5">UX SOLUTION →</div>
+                <p class="type-body-sm font-medium">Build an integrated local hub combining digital commissions and physical art marketplaces in one ecosystem.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="ds-accordion ds-accordion-dark">
+            <summary class="cursor-pointer p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="type-label-xs bg-caution text-ink px-2 py-1 shrink-0">FINDING 02</span>
+                <span class="type-title-md text-pure">Ketergantungan Media Sosial (Reach vs Discoverability)</span>
+              </div>
+              <span class="font-mono text-xl font-bold text-caution shrink-0" aria-hidden="true">
+                <span class="acc-icon-plus">+</span>
+                <span class="acc-icon-minus">−</span>
+              </span>
+            </summary>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 border-2 border-white/15 bg-ink">
+                <div class="type-label-xs text-white/60 mb-1.5">PROBLEM</div>
+                <p class="type-body-sm text-paper/85">Social media works for reach, but is terrible for targeted search. Artists constantly post just to stay visible; clients scroll endlessly without proper filters.</p>
+              </div>
+              <div class="p-4 bg-pure text-ink border-2 border-caution">
+                <div class="type-label-xs text-ink mb-1.5">UX SOLUTION →</div>
+                <p class="type-body-sm font-medium">Structured search and multi-axis filters (style, medium, price, availability, and verified status).</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="ds-accordion ds-accordion-dark">
+            <summary class="cursor-pointer p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="type-label-xs bg-caution text-ink px-2 py-1 shrink-0">FINDING 03</span>
+                <span class="type-title-md text-pure">Kepercayaan (Trust) Dua Arah (Client safety: 2.08/5)</span>
+              </div>
+              <span class="font-mono text-xl font-bold text-caution shrink-0" aria-hidden="true">
+                <span class="acc-icon-plus">+</span>
+                <span class="acc-icon-minus">−</span>
+              </span>
+            </summary>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 border-2 border-white/15 bg-ink">
+                <div class="type-label-xs text-white/60 mb-1.5">PROBLEM</div>
+                <p class="type-body-sm text-paper/85">Artists demand upfront payment to feel safe; clients hesitate to pay upfront without guarantees. Classic mutual-distrust deadlock.</p>
+              </div>
+              <div class="p-4 bg-pure text-ink border-2 border-caution">
+                <div class="type-label-xs text-ink mb-1.5">UX SOLUTION →</div>
+                <p class="type-body-sm font-medium">A neutral Escrow payment system holding funds until milestones/final artwork are delivered.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="ds-accordion ds-accordion-dark">
+            <summary class="cursor-pointer p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="type-label-xs bg-caution text-ink px-2 py-1 shrink-0">FINDING 04</span>
+                <span class="type-title-md text-pure">Ghosting: Risiko Dua Arah</span>
+              </div>
+              <span class="font-mono text-xl font-bold text-caution shrink-0" aria-hidden="true">
+                <span class="acc-icon-plus">+</span>
+                <span class="acc-icon-minus">−</span>
+              </span>
+            </summary>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 border-2 border-white/15 bg-ink">
+                <div class="type-label-xs text-white/60 mb-1.5">PROBLEM</div>
+                <p class="type-body-sm text-paper/85">Ghosting isn’t one-sided: clients disappear after ordering, and artists risk disappearing after payment because there is no formal accountability trail.</p>
+              </div>
+              <div class="p-4 bg-pure text-ink border-2 border-caution">
+                <div class="type-label-xs text-ink mb-1.5">UX SOLUTION →</div>
+                <p class="type-body-sm font-medium">Digital Contracts with structured revision rules and Real-time Progress Tracking.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="ds-accordion ds-accordion-dark">
+            <summary class="cursor-pointer p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="type-label-xs bg-caution text-ink px-2 py-1 shrink-0">FINDING 05</span>
+                <span class="type-title-md text-pure">Barang Fisik Bergantung Event Offline</span>
+              </div>
+              <span class="font-mono text-xl font-bold text-caution shrink-0" aria-hidden="true">
+                <span class="acc-icon-plus">+</span>
+                <span class="acc-icon-minus">−</span>
+              </span>
+            </summary>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 border-2 border-white/15 bg-ink">
+                <div class="type-label-xs text-white/60 mb-1.5">PROBLEM</div>
+                <p class="type-body-sm text-paper/85">Physical crafts (clay, paintings, prints) rely on offline exhibitions like Comifuro because buyers want tangible proof and fear AI-generated fakes online.</p>
+              </div>
+              <div class="p-4 bg-pure text-ink border-2 border-caution">
+                <div class="type-label-xs text-ink mb-1.5">UX SOLUTION →</div>
+                <p class="type-body-sm font-medium">Process photos/videos, curated Zero-AI badges, and verified buyer testimonials as digital trust signals.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #personas (05 // TABS-HORIZONTAL) -->
+    <!-- ========================================== -->
+    <section id="personas" data-sec-code="05" class="light-surface relative bg-paper grid-light border-b-2 border-ink ds-section-pad">
+      <div class="ds-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4 mb-8">
+          <div>
+            <span class="type-label-md bg-ink text-caution px-2.5 py-1 inline-block">05 // USER PERSONAS &amp; FUTURE JOURNEY MAP</span>
+            <h2 data-i18n="persona_title" class="mt-3 type-headline-lg text-ink uppercase">Naya &amp; Radit</h2>
+          </div>
+          <!-- TABS-HORIZONTAL (Components.png 04 // NAVIGATION) -->
+          <div class="flex" role="tablist" aria-label="Select user persona">
+            <button type="button" role="tab" aria-selected="true" id="tab-naya" onclick="selectPersona('naya')" class="ds-tab is-active !min-w-[150px]">NAYA (Client)</button>
+            <button type="button" role="tab" aria-selected="false" id="tab-radit" onclick="selectPersona('radit')" class="ds-tab !min-w-[150px] -ml-[2px]">RADIT (Artist)</button>
+          </div>
+        </div>
+
+        <!-- Dossier Card -->
+        <div id="persona-dossier" class="ds-card-elevated bracket-card bracket-dark mb-8"></div>
+
+        <!-- Interactive Journey Map -->
+        <div class="border-2 border-ink bg-pure p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 id="journey-heading" class="type-headline-sm text-ink uppercase">Naya — Client Commission Journey</h3>
+            <span class="type-label-xs bg-caution px-2 py-1 border-2 border-ink">CLICK STAGE NODE TO INSPECT</span>
+          </div>
+
+          <div class="w-full overflow-x-auto pb-2">
+            <svg id="journey-svg" viewBox="0 0 800 130" class="w-full min-w-[600px] h-auto border-2 border-ink/15 bg-paper"></svg>
+          </div>
+
+          <div id="stage-buttons" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-4"></div>
+          <div id="stage-detail" class="mt-5 grid grid-cols-1 md:grid-cols-3 border-2 border-ink divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #prioritization (06 // MATRIX)    -->
+    <!-- ========================================== -->
+    <section id="prioritization" data-sec-code="06" class="light-surface relative bg-pure border-b-2 border-ink ds-section-pad">
+      <div class="ds-container">
+        <div class="border-b-2 border-ink pb-4 mb-10">
+          <span class="type-label-md bg-ink text-caution px-2.5 py-1 inline-block">06 // PRIORITIZATION MATRIX &amp; USER FLOW</span>
+          <h2 data-i18n="matrix_title" class="mt-3 type-headline-lg text-ink uppercase">Eisenhower Feature Matrix</h2>
+        </div>
+
+        <!-- 2x2 Eisenhower Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14 reveal">
+          <div class="border-2 border-ink bg-pure">
+            <div class="bg-caution border-b-2 border-ink px-4 py-3 flex items-center justify-between gap-2">
+              <span class="type-title-md !text-sm uppercase">Q1 // SEKARANG (DO FIRST)</span>
+              <span class="type-label-xs bg-ink text-caution px-2 py-0.5">Penting &amp; Mendesak</span>
+            </div>
+            <div class="p-4 flex flex-wrap gap-2 type-mono-md">
+              <span class="px-3 py-1.5 bg-ink text-caution">Sistem escrow</span>
+              <span class="px-3 py-1.5 bg-ink text-caution">Kontrak digital</span>
+              <span class="px-3 py-1.5 bg-ink text-caution">Filter pencarian</span>
+              <span class="px-3 py-1.5 bg-ink text-caution">Lacak progres</span>
+            </div>
+          </div>
+          <div class="border-2 border-ink bg-pure">
+            <div class="bg-ink text-pure px-4 py-3 flex items-center justify-between gap-2">
+              <span class="type-title-md !text-sm uppercase">Q2 // BERIKUTNYA (SCHEDULE)</span>
+              <span class="type-label-xs border border-white/40 px-2 py-0.5">Penting</span>
+            </div>
+            <div class="p-4 flex flex-wrap gap-2 type-mono-md">
+              <span class="px-3 py-1.5 bg-paper border-2 border-ink">Rating &amp; ulasan</span>
+              <span class="px-3 py-1.5 bg-paper border-2 border-ink">Revisi jelas</span>
+              <span class="px-3 py-1.5 bg-paper border-2 border-ink">Chat platform</span>
+              <span class="px-3 py-1.5 bg-paper border-2 border-ink">Riwayat reputasi</span>
+            </div>
+          </div>
+          <div class="border-2 border-muted bg-paper">
+            <div class="bg-muted text-pure px-4 py-3 flex items-center justify-between gap-2">
+              <span class="type-title-md !text-sm uppercase">Q3 // JIKA SEMPAT (DELEGATE)</span>
+              <span class="type-label-xs border border-white/40 px-2 py-0.5">Mendesak</span>
+            </div>
+            <div class="p-4 flex flex-wrap gap-2 type-mono-md">
+              <span class="px-3 py-1.5 bg-pure border-2 border-muted">Notifikasi</span>
+              <span class="px-3 py-1.5 bg-pure border-2 border-muted">Badge Kurasi</span>
+              <span class="px-3 py-1.5 bg-pure border-2 border-muted">Tutorial singkat</span>
+              <span class="px-3 py-1.5 bg-pure border-2 border-muted">Kalender event</span>
+            </div>
+          </div>
+          <div class="border-2 border-dashed border-ink/40 bg-paper/60">
+            <div class="border-b-2 border-dashed border-ink/35 px-4 py-3 flex items-center justify-between gap-2">
+              <span class="type-title-md !text-sm text-ink/70 uppercase">Q4 // JANGAN DULU (DEFER)</span>
+              <span class="type-label-xs text-muted">Tidak Penting / Tidak Mendesak</span>
+            </div>
+            <div class="p-4 flex flex-wrap gap-2 type-mono-md text-ink/70">
+              <span class="px-3 py-1.5 border border-dashed border-ink/35">Forum komunitas</span>
+              <span class="px-3 py-1.5 border border-dashed border-ink/35">Sesi live mentor</span>
+              <span class="px-3 py-1.5 border border-dashed border-ink/35">Logistik kirim</span>
+              <span class="px-3 py-1.5 border border-dashed border-ink/35">Multi-bahasa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Flow Diagram -->
+        <div class="border-2 border-ink bg-paper p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-ink/20">
+            <div>
+              <span class="type-label-xs text-muted">SYSTEM ARCHITECTURE</span>
+              <h3 class="type-headline-sm text-ink uppercase">User Flow Diagram (PDF P.12)</h3>
+            </div>
+            <div class="flex items-center gap-4 type-mono-sm">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-ink inline-block"></span>Action</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-pure border-2 border-ink inline-block"></span>Page</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-caution border border-ink rotate-45 inline-block"></span>Decision</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <svg viewBox="0 0 1120 340" class="w-full min-w-[900px] h-auto" fill="none" role="img" aria-label="KawanSeni User Flow Diagram">
+              <path d="M90 160 H135" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M265 160 H310" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M365 120 V65 H455" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M565 65 H620" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M420 160 H465" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M575 160 H615" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M745 160 H790" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M845 120 V85 H920" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M1020 85 H1060" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M845 200 V245 H920" stroke="#0D0E10" stroke-width="2"/>
+              <path d="M1020 245 H1060" stroke="#0D0E10" stroke-width="2"/>
+
+              <text x="372" y="88" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0D0E10">NO</text>
+              <text x="430" y="150" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0D0E10">YES</text>
+              <text x="852" y="102" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0D0E10">NO</text>
+              <text x="852" y="228" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0D0E10">YES</text>
+
+              <rect x="10" y="140" width="80" height="40" fill="#0D0E10"/>
+              <text x="50" y="164" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FFD600">Mulai</text>
+
+              <rect x="135" y="135" width="130" height="50" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <text x="200" y="164" text-anchor="middle" font-family="Space Grotesk" font-size="12" font-weight="700" fill="#0D0E10">Landing Page</text>
+
+              <polygon points="365,115 420,160 365,205 310,160" fill="#FFD600" stroke="#0D0E10" stroke-width="2"/>
+              <text x="365" y="157" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#0D0E10">Buat</text>
+              <text x="365" y="169" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#0D0E10">Akun?</text>
+
+              <rect x="455" y="45" width="110" height="40" fill="#0D0E10"/>
+              <text x="510" y="69" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FFFFFF">Explore</text>
+              <rect x="620" y="40" width="120" height="50" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <text x="680" y="69" text-anchor="middle" font-family="Space Grotesk" font-size="12" font-weight="700" fill="#0D0E10">Homepage</text>
+
+              <rect x="465" y="140" width="110" height="40" fill="#0D0E10"/>
+              <text x="520" y="164" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FFFFFF">Sign Up</text>
+              <rect x="615" y="132" width="130" height="56" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <text x="680" y="156" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#0D0E10">Email / Twitter</text>
+              <text x="680" y="170" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#0D0E10">/ Bluesky</text>
+
+              <polygon points="845,115 900,160 845,205 790,160" fill="#FFD600" stroke="#0D0E10" stroke-width="2"/>
+              <text x="845" y="157" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#0D0E10">Invite</text>
+              <text x="845" y="169" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#0D0E10">Artist?</text>
+
+              <rect x="920" y="65" width="100" height="40" fill="#0D0E10"/>
+              <text x="970" y="89" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#FFFFFF">Join Klien</text>
+              <rect x="920" y="112" width="190" height="60" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <text x="1015" y="133" text-anchor="middle" font-family="Space Grotesk" font-size="11" font-weight="700" fill="#0D0E10">Profile Klien</text>
+              <text x="1015" y="149" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#6B6E75">Requested / Saved | Liked</text>
+              <text x="1015" y="162" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#6B6E75">Client Tabs</text>
+
+              <rect x="920" y="225" width="100" height="40" fill="#0D0E10"/>
+              <text x="970" y="249" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#FFD600">Join Artist</text>
+              <rect x="920" y="272" width="190" height="58" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <text x="1015" y="293" text-anchor="middle" font-family="Space Grotesk" font-size="11" font-weight="700" fill="#0D0E10">Profile Artist</text>
+              <text x="1015" y="310" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#6B6E75">Commissions / My Shop / Portfolio</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #wireframes (07 // WIREFRAMES)    -->
+    <!-- ========================================== -->
+    <section id="wireframes" data-sec-code="07" class="relative bg-ink text-paper grid-dark border-b-2 border-caution ds-section-pad">
+      <div class="ds-container">
+        <div class="border-b-2 border-white/20 pb-4 mb-6">
+          <span class="type-label-md bg-caution text-ink px-2.5 py-1 inline-block">07 // LOW-FI ↔ HI-FI WIREFRAME &amp; MOCKUP EXPLORER</span>
+          <h2 data-i18n="wf_title" class="mt-3 type-headline-lg text-pure uppercase">Interactive Blueprint Comparison</h2>
+          <p class="mt-2 type-mono-sm text-paper/70 max-w-3xl">
+            Note: PDF page 13 (Low-Fi Wireframe) appeared blank, so the Low-Fi blueprint below is a structural reconstruction. Upload your real Figma PNGs anytime to preview them live.
+          </p>
+        </div>
+
+        <!-- Controls Toolbar using Components.png TABS-WITH-ICON -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-carbon border-2 border-white/20 p-3">
+          <div class="flex flex-wrap" id="wf-screen-btns" role="tablist" aria-label="Select wireframe screen">
+            <button type="button" role="tab" aria-selected="true" onclick="setWfScreen('home')" data-screen="home" class="wf-scr-btn ds-tab-dark is-active">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="11"/><path d="M1.5 6h13"/></svg>
+              <span>1. Home</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="setWfScreen('artist')" data-screen="artist" class="wf-scr-btn ds-tab-dark -ml-[2px]">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="2.5"/><path d="M2.5 14c0-2.5 2.5-4 5.5-4s5.5 1.5 5.5 4"/></svg>
+              <span>2. Artist (Jazmik)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="setWfScreen('client')" data-screen="client" class="wf-scr-btn ds-tab-dark -ml-[2px]">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12"/><path d="M5 7h6M5 10h4"/></svg>
+              <span>3. Client (Tawapon)</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex" role="tablist" aria-label="View mode">
+              <button type="button" role="tab" aria-selected="true" onclick="setWfMode('compare')" data-mode="compare" class="wf-mode-btn ds-tab-dark is-active !text-[10px] !px-2.5">Compare</button>
+              <button type="button" role="tab" aria-selected="false" onclick="setWfMode('lofi')" data-mode="lofi" class="wf-mode-btn ds-tab-dark -ml-[2px] !text-[10px] !px-2.5">Low-Fi</button>
+              <button type="button" role="tab" aria-selected="false" onclick="setWfMode('hifi')" data-mode="hifi" class="wf-mode-btn ds-tab-dark -ml-[2px] !text-[10px] !px-2.5">Hi-Fi</button>
+            </div>
+            <button type="button" id="ux-pins-btn" onclick="toggleUxPins()" class="ds-btn-primary on-dark !py-2 !px-3 type-label-xs">UX Pins: ON</button>
+            <label class="cursor-pointer px-2.5 py-2 type-label-xs border-2 border-white/30 text-paper hover:border-caution hover:text-caution transition-colors">
+              ↑ Low-Fi <input type="file" accept="image/*" class="hidden" onchange="handleWfUpload(event,'lofi')"/>
+            </label>
+            <label class="cursor-pointer px-2.5 py-2 type-label-xs border-2 border-white/30 text-paper hover:border-caution hover:text-caution transition-colors">
+              ↑ Hi-Fi <input type="file" accept="image/*" class="hidden" onchange="handleWfUpload(event,'hifi')"/>
+            </label>
+            <button type="button" id="wf-reset-btn" onclick="resetWfUploads()" class="hidden px-2.5 py-2 type-label-xs border-2 border-caution text-caution hover:bg-caution hover:text-ink transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Compare Viewport (with scrollTop sync) -->
+        <div id="wf-compare-container" class="relative w-full h-[540px] sm:h-[500px] border-2 border-caution bg-carbon overflow-hidden">
+          <div id="wf-hifi-layer" class="absolute inset-0 overflow-y-auto bg-pure text-ink"></div>
+          <div id="wf-lofi-layer" class="absolute inset-0 overflow-hidden bg-carbon text-paper grid-dark" style="clip-path: inset(0 50% 0 0);">
+            <div id="wf-lofi-inner" class="w-full h-full overflow-y-auto"></div>
+          </div>
+
+          <div id="lbl-lofi" class="absolute top-3 left-3 z-20 bg-ink text-pure border-2 border-white/40 px-2 py-0.5 type-label-xs pointer-events-none">LOW-FI</div>
+          <div id="lbl-hifi" class="absolute top-3 right-3 z-20 bg-caution text-ink border-2 border-ink px-2 py-0.5 type-label-xs pointer-events-none">HI-FI</div>
+
+          <div id="wf-slider-handle" class="absolute top-0 bottom-0 z-30 w-1 bg-caution cursor-ew-resize flex items-center justify-center" style="left: 50%;" role="slider" aria-label="Low-Fi to Hi-Fi comparison slider" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50" tabindex="0">
+            <div class="w-9 h-9 bg-caution border-2 border-ink text-ink flex items-center justify-center font-mono text-xs font-bold">⇄</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #bacaanku (08 // MORE WORK)       -->
+    <!-- ========================================== -->
+    <section id="bacaanku" data-sec-code="08" class="light-surface relative bg-paper grid-light border-b-2 border-ink ds-section-pad">
+      <div class="ds-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4 mb-10">
+          <div>
+            <span class="type-label-md bg-ink text-caution px-2.5 py-1 inline-block">08 // MORE WORK: BACAANKU</span>
+            <h2 class="mt-3 type-headline-lg text-ink uppercase">BacaanKu — Mobile Concept</h2>
+            <p class="mt-1 type-body-sm text-ink/75">Digital bookstore &amp; reading companion app concept from PDF Page 19.</p>
+          </div>
+          <span class="type-label-md bg-caution border-2 border-ink px-3 py-1">4 KEY SCREENS</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <!-- Phone 01 -->
+          <div class="bg-ink p-2.5 border-2 border-ink">
+            <div class="type-label-xs text-caution text-center mb-2">01 // AUTH</div>
+            <div class="bg-pure p-4 h-[330px] flex flex-col justify-between text-ink border-2 border-carbon">
+              <div>
+                <div class="w-8 h-8 bg-caution border-2 border-ink mb-4 flex items-center justify-center font-display font-bold text-xs">BK</div>
+                <h3 class="type-title-md leading-tight">Temukan Cerita yang Menginspirasi</h3>
+                <p class="type-body-xs text-muted mt-1.5">Jelajahi ribuan cerita menarik &amp; mulai petualangan baru.</p>
+              </div>
+              <div class="space-y-2">
+                <div class="border-2 border-ink p-2 type-mono-xs text-muted">+62 Nomor Telepon</div>
+                <div class="bg-caution text-ink border-2 border-ink text-center py-2 type-mono-sm">Lanjutkan (OTP)</div>
+                <div class="grid grid-cols-2 gap-1.5 type-mono-xs text-center">
+                  <div class="border-2 border-ink py-1.5">Google</div>
+                  <div class="border-2 border-ink py-1.5">Facebook</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 02 -->
+          <div class="bg-ink p-2.5 border-2 border-ink">
+            <div class="type-label-xs text-caution text-center mb-2">02 // EXPLORE</div>
+            <div class="bg-pure p-4 h-[330px] flex flex-col text-ink border-2 border-carbon">
+              <div class="border-2 border-ink bg-paper px-2.5 py-2 type-mono-xs text-muted mb-3">🔍 judul, pengarang, genre...</div>
+              <div class="type-label-xs mb-2">Kategori</div>
+              <div class="flex flex-wrap gap-1 mb-4 type-mono-xs">
+                <span class="bg-caution border border-ink px-1.5 py-0.5 font-bold">Novel Fiksi Luar</span>
+                <span class="border border-ink/40 px-1.5 py-0.5">Novel Lokal</span>
+                <span class="border border-ink/40 px-1.5 py-0.5">Buku Filsafat</span>
+                <span class="border border-ink/40 px-1.5 py-0.5">Komik</span>
+                <span class="border border-ink/40 px-1.5 py-0.5">Buku Belajar</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-auto">
+                <div class="border-2 border-ink bg-ink text-pure p-2.5 h-28 flex flex-col justify-end">
+                  <div class="w-full h-1 bg-caution mb-1.5"></div>
+                  <div class="font-display font-bold text-xs">Harry Potter</div>
+                </div>
+                <div class="border-2 border-ink bg-paper p-2.5 h-28 flex flex-col justify-end">
+                  <div class="w-full h-1 bg-ink mb-1.5"></div>
+                  <div class="font-display font-bold text-xs">Eragon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 03 -->
+          <div class="bg-ink p-2.5 border-2 border-ink">
+            <div class="type-label-xs text-caution text-center mb-2">03 // DETAIL BUKU</div>
+            <div class="bg-pure p-4 h-[330px] flex flex-col justify-between text-ink border-2 border-carbon">
+              <div>
+                <div class="h-24 bg-ink border-2 border-ink flex items-center justify-center font-display font-bold text-caution text-lg mb-3">HP // 01</div>
+                <h3 class="type-title-md !text-sm leading-tight">Harry Potter dan Batu Bertuah</h3>
+                <div class="type-mono-xs text-muted mt-0.5">J.K. Rowling</div>
+                <div class="flex items-center gap-2 type-mono-xs mt-2 font-bold">
+                  <span class="bg-caution px-1.5 py-0.5 border border-ink">★ 5.0/5</span>
+                  <span>145 Review</span>
+                  <span>• 384 Hal.</span>
+                </div>
+                <p class="type-body-xs text-ink/75 mt-2 !leading-snug">Seumur hidup, Harry Potter tidak pernah berurusan dengan sihir...</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 type-mono-xs font-bold text-center">
+                <div class="border-2 border-ink py-2">Baca Sample</div>
+                <div class="bg-ink text-caution py-2">Rp120.000</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 04 -->
+          <div class="bg-ink p-2.5 border-2 border-ink">
+            <div class="type-label-xs text-caution text-center mb-2">04 // CHECKOUT</div>
+            <div class="bg-pure p-4 h-[330px] flex flex-col justify-between text-ink border-2 border-carbon">
+              <div>
+                <div class="type-title-md !text-sm border-b-2 border-ink pb-1.5 mb-3">BCA Virtual Account</div>
+                <div class="bg-paper border-2 border-ink p-2.5 mb-3">
+                  <div class="type-label-xs text-muted">Nomor Virtual Account</div>
+                  <div class="type-mono-md mt-0.5">ABC1234567890</div>
+                </div>
+                <div class="space-y-1 type-body-xs text-ink/80">
+                  <div>1. Buka BCA mobile → m-Transfer</div>
+                  <div>2. Pilih BCA Virtual Account</div>
+                  <div>3. Masukkan nomor VA &amp; konfirmasi</div>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-1 type-mono-xs">
+                  <span class="border border-ink/30 px-1.5 py-0.5">Credit Card</span>
+                  <span class="border border-ink/30 px-1.5 py-0.5">Google Play</span>
+                  <span class="bg-caution border border-ink px-1.5 py-0.5 font-bold">Virtual Account</span>
+                </div>
+              </div>
+              <div class="bg-ink text-caution text-center py-2.5 type-mono-sm">✓ Pembelian Berhasil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #system (09 // DESIGN SYSTEM)     -->
+    <!-- ========================================== -->
+    <section id="system" data-sec-code="09" class="light-surface relative bg-pure border-b-2 border-ink">
+      <!-- Industrial Blueprint Sheet Strip -->
+      <div class="bg-ink text-paper">
+        <div class="ds-container py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="type-mono-xs text-caution">AJ / 2026 // DESIGN SYSTEM</div>
+          <div class="type-mono-xs text-paper/75">SHEETS 01 &amp; 02 // FOUNDATIONS + COMPONENTS</div>
+        </div>
+        <div class="hazard-tick-bar"></div>
+      </div>
+
+      <div class="ds-container ds-section-pad">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4 mb-8">
+          <div>
+            <span class="type-label-md bg-ink text-caution px-2.5 py-1 inline-block">09 // INDUSTRIAL BLUEPRINT</span>
+            <h2 data-i18n="sys_title" class="mt-3 type-headline-lg text-ink uppercase">Design System Tokens</h2>
+          </div>
+          <div class="type-mono-sm text-muted">0 PX RADIUS / 2 PX STRUCTURE / NO SHADOWS</div>
+        </div>
+
+        <p data-i18n="sys_desc" class="type-body-md text-ink/80 max-w-3xl mb-8">
+          Live reference verifying the surfaces, typography scales, spacing rules, and reusable controls driving this portfolio page.
+        </p>
+
+        <!-- Compact Foundations Swatches -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
+          <div class="border-2 border-ink">
+            <div class="h-14 bg-ink text-pure p-2.5 flex items-end font-display font-bold text-lg">Aa</div>
+            <div class="p-2.5 bg-pure">
+              <div class="type-label-xs text-ink">INK</div>
+              <div class="type-mono-xs text-muted">#0D0E10</div>
+              <div class="type-body-xs text-ink/70 mt-0.5">Structure / rail</div>
+            </div>
+          </div>
+          <div class="border-2 border-ink">
+            <div class="h-14 bg-carbon text-pure p-2.5 flex items-end font-display font-bold text-lg">Aa</div>
+            <div class="p-2.5 bg-pure">
+              <div class="type-label-xs text-ink">CARBON</div>
+              <div class="type-mono-xs text-muted">#151619</div>
+              <div class="type-body-xs text-ink/70 mt-0.5">Dark panels</div>
+            </div>
+          </div>
+          <div class="border-2 border-ink">
+            <div class="h-14 bg-paper text-ink p-2.5 flex items-end font-display font-bold text-lg border-b-2 border-ink">Aa</div>
+            <div class="p-2.5 bg-pure">
+              <div class="type-label-xs text-ink">PAPER</div>
+              <div class="type-mono-xs text-muted">#F4F4F0</div>
+              <div class="type-body-xs text-ink/70 mt-0.5">Archive surface</div>
+            </div>
+          </div>
+          <div class="border-2 border-ink">
+            <div class="h-14 bg-pure text-ink p-2.5 flex items-end font-display font-bold text-lg border-b-2 border-ink">Aa</div>
+            <div class="p-2.5 bg-pure">
+              <div class="type-label-xs text-ink">PURE</div>
+              <div class="type-mono-xs text-muted">#FFFFFF</div>
+              <div class="type-body-xs text-ink/70 mt-0.5">Reading / charts</div>
+            </div>
+          </div>
+          <div class="border-2 border-ink">
+            <div class="h-14 bg-caution text-ink p-2.5 flex items-end font-display font-bold text-lg border-b-2 border-ink">Aa</div>
+            <div class="p-2.5 bg-pure">
+              <div class="type-label-xs text-ink">CAUTION</div>
+              <div class="type-mono-xs text-muted">#FFD600</div>
+              <div class="type-body-xs text-ink/70 mt-0.5">Action / signal</div>
+            </div>
+          </div>
+          <div class="border-2 border-ink">
+            <div class="h-14 bg-muted text-pure p-2.5 flex items-end font-display font-bold text-lg">Aa</div>
+            <div class="p-2.5 bg-pure">
+              <div class="type-label-xs text-ink">MUTED</div>
+              <div class="type-mono-xs text-muted">#6B6E75</div>
+              <div class="type-body-xs text-ink/70 mt-0.5">Metadata / axes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Component Library Live Specimens Accordion -->
+        <details class="ds-accordion ds-accordion-light">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="type-label-xs bg-caution text-ink border border-ink px-2 py-0.5">SHEET 02</span>
+              <span class="type-title-md text-ink">Live Component Library &amp; Typography Specimens</span>
+            </div>
+            <span class="font-mono text-xl font-bold text-ink shrink-0" aria-hidden="true">
+              <span class="acc-icon-plus">+</span>
+              <span class="acc-icon-minus">−</span>
+            </span>
+          </summary>
+          <div class="acc-body p-6 space-y-8">
+            <!-- Buttons row -->
+            <div>
+              <div class="type-label-xs text-muted mb-3">01 // ACTIONS — BUTTON STATES (Default / Hover / Disabled / Icon / With Icon)</div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" class="ds-btn-primary on-light">Start Case Study</button>
+                <button type="button" class="ds-btn-primary !bg-ink !text-caution !border-ink">Start Case Study</button>
+                <button type="button" disabled class="ds-btn-primary is-disabled">Start Case Study</button>
+                <button type="button" onclick="copyText('aulia.jazmi@gmail.com')" class="ds-btn-icon" aria-label="Copy email specimen">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>
+                </button>
+                <button type="button" onclick="copyText('aulia.jazmi@gmail.com')" class="ds-btn-with-icon">
+                  <span>Copy Email</span><span class="btn-arrow">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cards row -->
+            <div>
+              <div class="type-label-xs text-muted mb-3">02 // SURFACES — CARD VARIANTS</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="ds-card-elevated !p-5">
+                  <div class="type-label-xs text-muted">RESEARCH / 01</div>
+                  <div class="type-title-md mt-2">Research finding</div>
+                  <p class="type-body-xs text-ink/75 mt-1.5">Group related observations into a single finding.</p>
+                  <div class="mt-3 type-label-xs text-ink">RESEARCH NOTE</div>
+                </div>
+                <div class="ds-card-action !p-5">
+                  <div class="type-label-xs text-muted card-meta-ink">NEXT STEP / 02</div>
+                  <div class="type-title-md mt-2">Read the case study</div>
+                  <p class="type-body-xs text-ink/75 mt-1.5 card-body-muted">Direct readers to the next case study chapter.</p>
+                  <div class="mt-3 type-label-xs inline-block border border-ink px-2 py-0.5 card-cta-tag">OPEN CASE STUDY</div>
+                </div>
+                <div class="ds-card-interactive bracket-card bracket-yellow-tr !p-5">
+                  <div class="type-label-xs text-caution">EXPLORATION / 03</div>
+                  <div class="type-title-md mt-2 text-pure">KawanSeni</div>
+                  <p class="type-body-xs text-paper/75 mt-1.5">Explore the research and design decisions.</p>
+                  <div class="mt-3 type-label-xs text-caution">EXPLORE PROJECT</div>
+                </div>
+                <div class="ds-card-interactive-2 bracket-card bracket-yellow-dual !p-5">
+                  <div class="type-label-xs text-caution">COMPARISON / 04</div>
+                  <div class="type-title-md mt-2 text-pure">BacaanKu</div>
+                  <p class="type-body-xs text-paper/75 mt-1.5">Compare wireframe decisions side by side.</p>
+                  <div class="mt-3 type-label-xs text-caution">VIEW COMPARISON</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Type specimens + Spacing -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-pure border-2 border-ink p-4">
+                <div class="type-label-xs text-muted mb-2">TYPOGRAPHY-DISPLAY</div>
+                <div class="type-headline-md uppercase text-ink">CASE STUDY</div>
+              </div>
+              <div class="bg-pure border-2 border-ink p-4">
+                <div class="type-label-xs text-muted mb-2">TYPOGRAPHY-BODY</div>
+                <p class="type-body-sm text-ink/85">A short research summary explains what participants needed and why.</p>
+              </div>
+              <div class="bg-pure border-2 border-ink p-4">
+                <div class="type-label-xs text-muted mb-2">TYPOGRAPHY-LABEL</div>
+                <div class="type-mono-md text-ink">01 // KAWANSENI</div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION: #contact (10 // FOOTER)           -->
+    <!-- ========================================== -->
+    <footer id="contact" data-sec-code="10" class="bg-ink text-paper border-t-2 border-caution">
+      <div class="w-full h-3 hazard-stripe"></div>
+      <div class="ds-container py-16 lg:py-20">
+        <span class="type-label-md bg-caution text-ink px-2.5 py-1 inline-block">10 // NEXT STEPS</span>
+        <h2 class="mt-4 type-display-lg text-pure max-w-3xl">
+          Let's build clear, human-centered digital products.
+        </h2>
+        <p class="mt-4 type-body-lg text-paper/75 max-w-2xl">
+          Available for UI/UX Designer &amp; User Researcher roles, product collaborations, and design-system prototyping.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button type="button" onclick="copyText('aulia.jazmi@gmail.com')" class="ds-btn-primary on-dark type-label-md">
+            COPY EMAIL // aulia.jazmi@gmail.com
+          </button>
+          <a href="tel:085877319469" class="ds-btn-with-icon on-dark">
+            <span>CALL // 085877319469</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+          <a href="https://linkedin.com/in/aulia-jazmi-9171a8242" target="_blank" rel="noopener" class="ds-btn-with-icon on-dark">
+            <span>LINKEDIN</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="mt-14 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 type-mono-sm text-paper/60">
+          <span>© 2026 Aulia Jazmi Kusumajati</span>
+          <a href="#home" class="text-caution hover:underline">↑ BACK TO TOP</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. I18N DICTIONARY (EN / ID)
+    ===================================================================== */
+    const I18N = {
+      en: {
+        hero_role: 'UI/UX Designer & Researcher',
+        hero_desc: 'Turning raw user research, interview insights, and low-fidelity flows into clear, trustworthy digital products — anchored by KawanSeni, a curated art commission & marketplace ecosystem.',
+        cta_start: 'Start Case Study',
+        cta_wireframes: 'Jump to Wireframes',
+        profile_title: 'Designer Dossier',
+        profile_bio: 'A graduate of Diponegoro University with experience in crafting visual narratives as a videographer and animator, utilizing design tools such as Adobe Photoshop, Adobe Illustrator, After Effects, and Blender. Following a UI/UX bootcamp, I have further developed my skills in conducting user research and designing with Figma. I am highly enthusiastic about applying my creative problem-solving abilities to user research and the design of accessible products.',
+        direct_contact: 'Direct Contact',
+        ks_summary: 'KawanSeni is a digital art commission platform and online marketplace connecting Indonesian digital and traditional artists with clients in one integrated ecosystem. It replaces fragmented manual social media workflows with structured discovery filters, escrow protection, digital contracts, real-time progress tracking, and a strict Zero AI Zone.',
+        research_title: 'Verbatim Interview Insights',
+        research_sub: '16 verbatim interview sticky notes from Artists (Seniman) and Clients (Klien) clustered into 7 key affinity themes. Filter by role or theme below.',
+        acc_approach_title: 'Research approach',
+        acc_approach_body: 'Use interviews, affinity mapping, and survey responses to synthesize recurring needs. In KawanSeni, 16 verbatim statements across Artists (Seniman) and Clients (Klien) were clustered into 7 core themes to inform the escrow, contract, discovery, and Zero AI pillars.',
+        survey_title: 'Quantitative Survey Summary',
+        analysis_title: 'Tension → UX Solution Matrix',
+        persona_title: 'Naya & Radit',
+        matrix_title: 'Eisenhower Feature Matrix',
+        wf_title: 'Interactive Blueprint Comparison',
+        sys_title: 'Design System Tokens',
+        sys_desc: 'Live reference verifying the surfaces, typography scales, spacing rules, and reusable controls driving this portfolio page.'
+      },
+      id: {
+        hero_role: 'UI/UX Designer & Peneliti Pengguna',
+        hero_desc: 'Mengubah hasil riset pengguna, temuan interview, dan alur low-fidelity menjadi produk digital yang jelas dan terpercaya — berfokus pada KawanSeni sebagai ekosistem komisi & marketplace seni.',
+        cta_start: 'Mulai Studi Kasus',
+        cta_wireframes: 'Lihat Wireframe',
+        profile_title: 'Profil Desainer',
+        profile_bio: 'Lulusan Universitas Diponegoro dengan pengalaman merancang narasi visual sebagai videografer dan animator menggunakan Adobe Photoshop, Illustrator, After Effects, dan Blender. Setelah bootcamp UI/UX, saya mengembangkan keahlian riset pengguna dan perancangan produk menggunakan Figma.',
+        direct_contact: 'Kontak Langsung',
+        ks_summary: 'KawanSeni adalah platform komisi seni digital dan online marketplace yang menghubungkan seniman Indonesia dengan calon klien dalam satu ekosistem terintegrasi — dilengkapi filter pencarian, sistem escrow, kontrak digital, pelacakan progres, serta kebijakan Zero AI Zone.',
+        research_title: 'Temuan Interview Verbatim',
+        research_sub: '16 catatan verbatim interview dari Seniman dan Klien yang dikelompokkan menjadi 7 tema affinity diagram. Saring berdasarkan peran atau tema.',
+        acc_approach_title: 'Pendekatan riset',
+        acc_approach_body: 'Menggabungkan wawancara, affinity mapping, dan survei untuk memetakan kebutuhan berulang. Di KawanSeni, 16 kutipan verbatim dari Seniman dan Klien dikelompokkan menjadi 7 tema utama untuk merumuskan fitur escrow, kontrak digital, pencarian, dan Zero AI Zone.',
+        survey_title: 'Ringkasan Data Survei',
+        analysis_title: 'Matriks Masalah → Solusi UX',
+        persona_title: 'Naya & Radit',
+        matrix_title: 'Matriks Prioritas Eisenhower',
+        wf_title: 'Perbandingan Interaktif Low-Fi ↔ Hi-Fi',
+        sys_title: 'Token Sistem Desain',
+        sys_desc: 'Referensi langsung warna permukaan, hierarki tipografi, aturan jarak, dan komponen yang digunakan di seluruh portofolio ini.'
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const isEn = lang === 'en';
+      ['btn-lang-en', 'm-btn-lang-en'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.className = isEn ? 'px-2.5 py-1 type-mono-xs font-bold bg-caution text-ink' : 'px-2.5 py-1 type-mono-xs text-paper/70 hover:text-pure';
+      });
+      ['btn-lang-id', 'm-btn-lang-id'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.className = !isEn ? 'px-2.5 py-1 type-mono-xs font-bold bg-caution text-ink' : 'px-2.5 py-1 type-mono-xs text-paper/70 hover:text-pure';
+      });
+    }
+
+    /* =====================================================================
+       2. COPY TO CLIPBOARD + TOAST (Clipboard API w/ safe fallback)
+    ===================================================================== */
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied to clipboard');
+      } catch (err) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Email copied to clipboard'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2600);
+    }
+
+    /* =====================================================================
+       3. AFFINITY DIAGRAM DATA & FILTERING (16 VERBATIM QUOTES)
+    ===================================================================== */
+    const THEMES = [
+      'All',
+      'Ketiadaan platform lokal terpusat',
+      'Medsos jadi andalan, tapi sulit dicari',
+      'Trust gap soal pembayaran',
+      'Ghosting - risiko dua arah',
+      'Barang fisik bergantung event',
+      'Kekhawatiran karya buatan AI',
+      'Portofolio sebagai nilai tambah'
+    ];
+
+    const QUOTES = [
+      { role: 'Artist', theme: 'Ketiadaan platform lokal terpusat', text: 'komisi biasa lewat web luar sih karna setauku di indo sendiri blm ada yg khusus buat artis' },
+      { role: 'Artist', theme: 'Ketiadaan platform lokal terpusat', text: 'kayaknya blm ada sih tempat yg berfokus buat jual produk fisik, aku sendiri jualannya kerajinan dari clay, jadi agak susah sih, paling di event"' },
+      { role: 'Client', theme: 'Ketiadaan platform lokal terpusat', text: 'semisal ada tempat yg khusus buat beli ato komisi artis kayaknya akan lebih mudah' },
+      { role: 'Artist', theme: 'Medsos jadi andalan, tapi sulit dicari', text: 'klo jualan di marketplace yg ada tetep harus sering post di sosmed sih klo gak gitu gak ada yg tau' },
+      { role: 'Client', theme: 'Medsos jadi andalan, tapi sulit dicari', text: 'kadang cari" aja di instagram/x/group facebook kalau mau komisi, tapi gak efektif karena gak bisa "search" yang saya mau' },
+      { role: 'Artist', theme: 'Trust gap soal pembayaran', text: 'biasanya minta bayaran di awal biar aman, tapi gak semua klien mau bayar full diawal' },
+      { role: 'Client', theme: 'Trust gap soal pembayaran', text: 'pastinya ada kekhawatiran kalau komisi lewat sosial media, apakah bener" aman' },
+      { role: 'Client', theme: 'Trust gap soal pembayaran', text: 'cuma pernah komisi artis yang bener" terkenal karna lebih bisa dipercaya' },
+      { role: 'Artist', theme: 'Ghosting - risiko dua arah', text: 'Kadang ada aja yg komis tapi abis itu di ghosting' },
+      { role: 'Client', theme: 'Ghosting - risiko dua arah', text: 'Yang paling ditakutin sih semisal dah bayar tapi tar barang yg dikomis malah blm jadi pas deadline, ato lebih parah lagi malah di ghosting' },
+      { role: 'Artist', theme: 'Barang fisik bergantung event', text: 'kalau jualan barang fisik biasa cuma di event" sih' },
+      { role: 'Artist', theme: 'Barang fisik bergantung event', text: 'aku biasanya sering ikut pameran" sih, dari situ banyak yg minat buat beli lukisan ato minta komisi' },
+      { role: 'Client', theme: 'Barang fisik bergantung event', text: 'saya sering dateng ke ivent kaya comifuro buat liat" dan beli jika ada barang jejepangan yang saya minati' },
+      { role: 'Client', theme: 'Barang fisik bergantung event', text: 'kadang bingung juga sih kalau mau cari artis indo buat komisi dimana' },
+      { role: 'Client', theme: 'Kekhawatiran karya buatan AI', text: 'iya paling kalau mau beli barang fisik biasanya di ivent" sih, di toko online takutnya gak legit, apalagi sekarang banyak yg pakai ai', isNew: true },
+      { role: 'Artist', theme: 'Portofolio sebagai nilai tambah', text: 'web komisi gtu bisa jadi portofolio juga bagusnya', isNew: true }
+    ];
+
+    let activeRole = 'All';
+    let activeTheme = 'All';
+
+    function renderThemeButtons() {
+      const wrap = document.getElementById('theme-filters');
+      wrap.innerHTML = '';
+      THEMES.forEach(t => {
+        const active = t === activeTheme;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t;
+        btn.className = `px-2.5 py-1.5 type-mono-xs border-2 border-ink transition-colors ${active ? 'bg-caution text-ink font-bold' : 'bg-pure text-ink/85 hover:bg-ink hover:text-pure'}`;
+        btn.addEventListener('click', () => setTheme(t));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderAffinity() {
+      const filtered = QUOTES.filter(q => (activeRole === 'All' || q.role === activeRole) && (activeTheme === 'All' || q.theme === activeTheme));
+      document.getElementById('affinity-count').textContent = `SHOWING ${filtered.length} / 16`;
+      const grid = document.getElementById('affinity-grid');
+      grid.innerHTML = filtered.map((q, idx) => {
+        const isArtist = q.role === 'Artist';
+        return `
+          <div class="ds-card-elevated flex flex-col justify-between !p-4 ${isArtist ? 'border-l-[6px] border-l-ink' : 'border-l-[6px] border-l-caution'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="type-label-xs px-2 py-0.5 ${isArtist ? 'bg-ink text-pure' : 'bg-caution text-ink border border-ink'}">${q.role}</span>
+                ${q.isNew
+                  ? '<span class="px-1.5 py-0.5 type-label-xs text-caution bg-ink border-2 border-caution">INSIGHT BARU</span>'
+                  : `<span class="type-mono-xs text-muted">#${String(idx + 1).padStart(2, '0')}</span>`}
+              </div>
+              <p class="type-body-sm text-ink italic">"${q.text}"</p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-ink/15 type-label-xs text-muted">${q.theme}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRole = btn.getAttribute('data-role');
+        document.querySelectorAll('.role-btn').forEach(b => {
+          const isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        renderAffinity();
+      });
+    });
+
+    function setTheme(t) {
+      activeTheme = t;
+      renderThemeButtons();
+      renderAffinity();
+    }
+
+    /* =====================================================================
+       4. PERSONAS & INTERACTIVE JOURNEY MAP
+    ===================================================================== */
+    const PERSONAS = {
+      naya: {
+        name: 'NAYA',
+        role: 'Art Enthusiast (Client)',
+        meta: '26–30 Tahun • S1 • Pegawai • IG, Facebook, Pinterest • Hobbi: Membaca',
+        quote: '"Saya ingin menemukan seniman yang terpercaya dengan gaya seni yang saya minati."',
+        metrics: [
+          { label: 'Kemudahan temukan seniman', val: '2.1 / 5' },
+          { label: 'Rasa aman bayar via medsos', val: 'Rendah' }
+        ],
+        goals: [
+          'Menemukan seniman sesuai gaya & budget',
+          'Mendukung seniman lokal',
+          'Merasa aman saat membayar komisi'
+        ],
+        pains: [
+          'Sulit menemukan seniman yang tepat di media sosial',
+          'Tidak yakin apakah seniman tersebut dapat dipercaya',
+          'Takut setelah membayar malah di "ghosting"'
+        ],
+        journeyHeading: 'Naya — Client Commission Journey',
+        stages: [
+          { label: '1. Sadar kebutuhan', emotion: 'Ragu', y: 78, action: 'Ingin memesan ilustrasi karakter untuk hadiah teman', thought: '"Mau cari seniman tapi bingung mulai dari mana."', touchpoint: 'Landing Page KawanSeni', opp: 'Menjadi titik awal yang jelas dan terkurasi.' },
+          { label: '2. Cari & saring', emotion: 'Lega', y: 42, action: 'Memakai filter gaya, harga, dan ketersediaan seniman', thought: '"Akhirnya bisa search sesuai yang aku mau."', touchpoint: 'Filter Pencarian & Portofolio', opp: 'Menjawab langsung masalah discoverability.' },
+          { label: '3. Hubungi & pesan', emotion: 'Percaya diri', y: 30, action: 'Chat via platform, sepakati harga, bayar lewat escrow', thought: '"Uangnya aman, gak takut ditipu lagi."', touchpoint: 'Chat & Escrow', opp: 'Menjawab kekhawatiran keamanan bayar.' },
+          { label: '4. Pantau progres', emotion: 'Tenang', y: 38, action: 'Melihat status pengerjaan real-time tanpa perlu bertanya', thought: '"Gak perlu nanya-nanya, tinggal cek statusnya."', touchpoint: 'Pelacakan Progres', opp: 'Transparansi status menghapus ketidakpastian jadwal.' },
+          { label: '5. Terima & ulas', emotion: 'Puas', y: 20, action: 'Karya diterima, dana cair ke seniman, memberi rating', thought: '"Sekarang aku tahu siapa yang bisa dipercaya lagi."', touchpoint: 'Rating & Riwayat Pesanan', opp: 'Membangun kepercayaan jangka panjang.' }
+        ]
+      },
+      radit: {
+        name: 'RADIT',
+        role: 'Ilustrator (Artist)',
+        meta: '21–25 Tahun • S1 • Freelance • IG, Facebook, X • Hobbi: Menggambar',
+        quote: '"Saya ingin fokus berkarya dan mendapatkan penghasilan yang stabil dari karya seni."',
+        metrics: [
+          { label: 'Kepuasan sistem saat ini', val: '3.3 / 5' },
+          { label: 'Komisi diterima / bulan', val: '3–5 kali' }
+        ],
+        goals: [
+          'Terima pembayaran yang aman & terjamin',
+          'Meningkatkan visibilitas produk dan jasa',
+          'Mengembangkan industri seni lokal'
+        ],
+        pains: [
+          'Klien ghosting setelah komisi selesai dan belum dibayar',
+          'Tidak semua klien mau membayar full di depan',
+          'Belum adanya platform komisi khusus seni lokal'
+        ],
+        journeyHeading: 'Radit — Artist Fulfillment Journey',
+        stages: [
+          { label: '1. Bangun profil', emotion: 'Antusias', y: 34, action: 'Membuat portofolio & paket harga komisi di KawanSeni', thought: '"Akhirnya ada platform komisi lokal."', touchpoint: 'Profil & Portofolio', opp: 'Portofolio terverifikasi jadi personal branding otomatis.' },
+          { label: '2. Terima pesanan', emotion: 'Tenang', y: 40, action: 'Menerima notifikasi pesanan lengkap dengan kontrak digital', thought: '"Sekarang jelas dari awal, gak was-was soal bayar."', touchpoint: 'Notifikasi & Kontrak Digital', opp: 'Menekan risiko klien membatalkan sepihak.' },
+          { label: '3. Kerjakan karya', emotion: 'Fokus', y: 30, action: 'Update progres & diskusi revisi lewat chat terintegrasi', thought: '"Klien bisa cek sendiri progresnya, gak perlu dikejar-kejar."', touchpoint: 'Pelacakan Progres & Chat', opp: 'Revisi terstruktur dengan batas jelas.' },
+          { label: '4. Kirim & dibayar', emotion: 'Lega', y: 24, action: 'Mengirim karya final, dana escrow otomatis cair', thought: '"Dananya udah pasti ada, tinggal serahin karya."', touchpoint: 'Escrow Release', opp: 'Menghapus risiko klien tidak membayar.' },
+          { label: '5. Pasca-transaksi', emotion: 'Bangga', y: 18, action: 'Menerima rating, karya otomatis masuk portofolio', thought: '"Rating bagus bikin makin dipercaya klien berikutnya."', touchpoint: 'Rating & Ulasan', opp: 'Reputasi & portofolio berkembang otomatis.' }
+        ]
+      }
+    };
+
+    let activePersona = 'naya';
+    let activeStage = 0;
+
+    function selectPersona(key) {
+      activePersona = key;
+      activeStage = 0;
+      const tN = document.getElementById('tab-naya');
+      const tR = document.getElementById('tab-radit');
+      tN.classList.toggle('is-active', key === 'naya');
+      tN.setAttribute('aria-selected', key === 'naya' ? 'true' : 'false');
+      tR.classList.toggle('is-active', key === 'radit');
+      tR.setAttribute('aria-selected', key === 'radit' ? 'true' : 'false');
+      renderPersona();
+    }
+
+    function renderPersona() {
+      const p = PERSONAS[activePersona];
+      document.getElementById('persona-dossier').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-ink/15 pb-5 lg:pb-0 lg:pr-6">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-ink text-caution flex items-center justify-center font-display font-bold text-xl">${p.name[0]}</div>
+              <div>
+                <h3 class="type-headline-md text-ink">${p.name}</h3>
+                <div class="type-label-xs bg-caution px-2 py-0.5 inline-block border border-ink">${p.role}</div>
+              </div>
+            </div>
+            <p class="mt-3 type-mono-xs text-muted">${p.meta}</p>
+            <blockquote class="mt-4 p-3 bg-paper border-l-4 border-ink type-body-sm font-medium italic">${p.quote}</blockquote>
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              ${p.metrics.map(m => `<div class="border-2 border-ink p-2.5 bg-paper"><div class="type-mono-xs text-muted">${m.label}</div><div class="type-title-md text-ink mt-0.5">${m.val}</div></div>`).join('')}
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <div class="type-label-xs bg-ink text-pure px-2.5 py-1 inline-block mb-3">Goals</div>
+              <ul class="space-y-2 type-body-sm text-ink/90">
+                ${p.goals.map(g => `<li class="flex items-start gap-2"><span class="w-2 h-2 bg-ink mt-1.5 shrink-0"></span><span>${g}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <div class="type-label-xs bg-caution text-ink border border-ink px-2.5 py-1 inline-block mb-3">Pain Points</div>
+              <ul class="space-y-2 type-body-sm text-ink/90">
+                ${p.pains.map(pt => `<li class="flex items-start gap-2"><span class="w-2 h-2 hazard-stripe-thin border border-ink mt-1.5 shrink-0"></span><span>${pt}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('journey-heading').textContent = p.journeyHeading;
+      renderJourney();
+    }
+
+    function renderJourney() {
+      const stages = PERSONAS[activePersona].stages;
+      const xs = [80, 240, 400, 560, 720];
+      const pts = stages.map((s, i) => `${xs[i]},${s.y + 18}`).join(' ');
+      const svg = document.getElementById('journey-svg');
+      svg.innerHTML = `
+        <line x1="20" y1="60" x2="780" y2="60" stroke="rgba(13,14,16,0.12)" stroke-dasharray="4 4"/>
+        <polyline fill="none" stroke="#0D0E10" stroke-width="2.5" points="${pts}" />
+        ${stages.map((s, i) => {
+          const isAct = i === activeStage;
+          return `
+            <g class="cursor-pointer" onclick="setStage(${i})">
+              <circle cx="${xs[i]}" cy="${s.y + 18}" r="${isAct ? 10 : 6}" fill="${isAct ? '#FFD600' : '#0D0E10'}" stroke="#0D0E10" stroke-width="2"/>
+              <text x="${xs[i]}" y="${s.y + 2}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0D0E10">${s.emotion}</text>
+            </g>
+          `;
+        }).join('')}
+      `;
+
+      document.getElementById('stage-buttons').innerHTML = stages.map((s, i) => {
+        const isAct = i === activeStage;
+        return `<button type="button" onclick="setStage(${i})" class="ds-tab !justify-start !text-left !px-2.5 !py-2.5 !text-[10px] ${isAct ? 'is-active' : ''}">${s.label}</button>`;
+      }).join('');
+
+      const st = stages[activeStage];
+      document.getElementById('stage-detail').innerHTML = `
+        <div class="p-4 bg-paper">
+          <div class="type-label-xs text-muted mb-1">Aksi &amp; Pikiran</div>
+          <div class="type-body-sm font-bold text-ink">${st.action}</div>
+          <div class="type-body-xs italic text-ink/75 mt-2">${st.thought}</div>
+        </div>
+        <div class="p-4 bg-pure">
+          <div class="type-label-xs text-muted mb-1">Touchpoint</div>
+          <div class="inline-block bg-ink text-caution type-mono-sm px-2.5 py-1 mt-1">${st.touchpoint}</div>
+        </div>
+        <div class="p-4 bg-caution">
+          <div class="type-label-xs text-ink/80 mb-1">Design Opportunity</div>
+          <div class="type-body-sm font-bold text-ink">${st.opp}</div>
+        </div>
+      `;
+    }
+
+    function setStage(i) {
+      activeStage = i;
+      renderJourney();
+    }
+
+    /* =====================================================================
+       5. WIREFRAMES EXPLORER (LOW-FI ↔ HI-FI + SYNCED SCROLL + SLIDER)
+    ===================================================================== */
+    let wfScreen = 'home';
+    let wfMode = 'compare';
+    let showPins = true;
+    let uploaded = { lofi: null, hifi: null };
+
+    function getWfHtml(screen, layer) {
+      if (uploaded[layer]) {
+        return `<img src="${uploaded[layer]}" alt="${layer} uploaded mockup" class="w-full h-full object-contain bg-carbon"/>`;
+      }
+      const isLo = layer === 'lofi';
+      const pin = (num, text, pos) => showPins && !isLo
+        ? `<div class="absolute ${pos} z-10 bg-caution text-ink border-2 border-ink px-2 py-0.5 type-label-xs">#${num} ${text}</div>`
+        : '';
+
+      if (screen === 'home') {
+        if (isLo) {
+          return `
+            <div class="p-5 font-mono text-[10px] text-white/70 space-y-4">
+              <div class="flex justify-between border-2 border-dashed border-white/40 p-2">
+                <span>[LOGO: KawanSeni]</span>
+                <span>Gallery / Commission / Marketplace / Artist</span>
+                <span>[Login] [Sign Up]</span>
+              </div>
+              <div class="border-2 border-dashed border-white/40 p-6 text-center">
+                <div class="text-sm font-bold text-white">[HERO: Welcome to KawanSeni!]</div>
+                <div class="mt-1">Rumah bagi Artist. Ruang bagi Art Enthusiast.</div>
+                <div class="mt-3 border border-dashed border-white/50 p-2 max-w-md mx-auto">Search tags kategori (Illustration, 3D Print, Clay...)</div>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="border-2 border-dashed border-white/40 p-3 h-24">[CARD: Half Body Fantasy]</div>
+                <div class="border-2 border-dashed border-white/40 p-3 h-24">[CARD: Idle Animation]</div>
+                <div class="border-2 border-dashed border-white/40 p-3 h-24">[CARD: 3D Print Resin]</div>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <div class="border border-dashed border-white/30 p-2">Tas Rajutan</div>
+                <div class="border border-dashed border-white/30 p-2">Patung Naga</div>
+                <div class="border border-dashed border-white/30 p-2">Lukisan Borobudur</div>
+                <div class="border border-dashed border-white/30 p-2">3D Print Diva OW</div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="relative p-4 sm:p-5 text-ink space-y-4">
+            ${pin(1, 'Filter Discoverability', 'top-20 left-4')}
+            ${pin(2, 'Zero AI Tag', 'top-36 right-4')}
+            ${pin(3, 'Trust', 'bottom-4 right-4')}
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-ink text-pure px-3 py-2 text-[10px] font-mono">
+              <strong class="text-caution font-display text-xs">KawanSeni</strong>
+              <span class="hidden sm:inline">Gallery / Commission / Marketplace / Artist</span>
+              <span>Login / <strong class="bg-caution text-ink px-1.5 py-0.5">Sign Up</strong></span>
+            </div>
+            <div class="bg-paper border-2 border-ink p-4">
+              <h4 class="font-display font-bold text-lg">Welcome to KawanSeni!</h4>
+              <p class="type-body-xs text-muted">Rumah bagi Artist. Ruang bagi Art Enthusiast.</p>
+              <div class="mt-3 border-2 border-ink bg-pure px-3 py-2 type-mono-xs text-muted">Search tags kategori (Illustration, 3D Print, Clay...)</div>
+              <div class="flex flex-wrap gap-1 mt-2 type-mono-xs">
+                <span class="bg-ink text-caution px-2 py-0.5">Illustration</span>
+                <span class="border border-ink px-2 py-0.5">Animation</span>
+                <span class="border border-ink px-2 py-0.5">3D Models</span>
+                <span class="border border-ink px-2 py-0.5">Stream Avatar</span>
+                <span class="bg-caution border border-ink px-2 py-0.5 font-bold">Zero AI Zone ✓</span>
+              </div>
+            </div>
+            <div class="font-display font-bold text-xs uppercase">42.000+ Commission Services</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[10px]">
+              <div class="border-2 border-ink bg-paper p-2.5"><div class="h-12 bg-ink mb-2"></div><strong>[Half Body] Fantasy Style</strong><div class="text-muted">★ 5.0 • Jazmik</div></div>
+              <div class="border-2 border-ink bg-paper p-2.5"><div class="h-12 bg-ink mb-2"></div><strong>Idle Animation</strong><div class="text-muted">★ 5.0 • Jazmik</div></div>
+              <div class="border-2 border-ink bg-paper p-2.5"><div class="h-12 bg-ink mb-2"></div><strong>3D Print Resin Miniature</strong><div class="text-muted">★ 5.0 • 3DZaku</div></div>
+            </div>
+            <div class="font-display font-bold text-xs uppercase">242.000+ Digital and Physical Products</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 type-mono-xs">
+              <div class="border-2 border-ink p-2"><strong>Tas Rajutan</strong><div>Rp350.000</div></div>
+              <div class="border-2 border-ink p-2"><strong>Patung Naga</strong><div>Rp700.000</div></div>
+              <div class="border-2 border-ink p-2"><strong>Lukisan Borobudur</strong><div>Rp200.000</div></div>
+              <div class="border-2 border-ink p-2 bg-caution"><strong>3D Print Diva OW</strong><div>Rp950.000</div></div>
+            </div>
+            <div class="type-mono-xs border-t border-ink/20 pt-2 text-muted">Verified Creators / Escrow / Digital &amp; Physical / Zero AI Zone</div>
+          </div>`;
+      }
+
+      if (screen === 'artist') {
+        if (isLo) {
+          return `<div class="p-5 font-mono text-[10px] text-white/70 space-y-4">
+            <div class="border-2 border-dashed border-white/40 p-4">[BANNER + AVATAR: Jazmik ★ 5.0] — Open for Commission</div>
+            <div class="flex gap-2"><span class="border border-dashed border-white/40 p-2">Commissions</span><span class="border border-dashed border-white/40 p-2">My Shop</span><span class="border border-dashed border-white/40 p-2">Portfolio</span><span class="border border-dashed border-white/40 p-2">Collection</span></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="border-2 border-dashed border-white/40 p-3 h-20">Idle Animation — From Rp640.000</div>
+              <div class="border-2 border-dashed border-white/40 p-3 h-20">Opening Stream Animation — From Rp950.000</div>
+              <div class="border-2 border-dashed border-white/40 p-3 h-20">[Half Body] Fantasy Style Illust — From Rp440.000</div>
+              <div class="border-2 border-dashed border-white/40 p-3 h-20">[Full Body] Mecha — From Rp690.000</div>
+            </div>
+          </div>`;
+        }
+        return `<div class="relative p-5 text-ink space-y-4">
+          ${pin(1, 'Unified Artist Tabs', 'top-28 right-5')}
+          <div class="bg-ink text-pure p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="bg-caution text-ink type-label-xs px-1.5 py-0.5">Verified Artist</span>
+              <h4 class="type-headline-sm mt-1">Jazmik ★ 5.0</h4>
+              <p class="type-body-xs text-paper/75">Freelance 2D rig animation &amp; OBS overlays/transitions</p>
+            </div>
+            <span class="border-2 border-caution text-caution type-label-xs px-2.5 py-1">Open for Commission</span>
+          </div>
+          <div class="flex flex-wrap border-b-2 border-ink type-label-xs">
+            <span class="bg-ink text-pure border-b-4 border-caution px-3 py-2">Commissions</span>
+            <span class="px-3 py-2 text-muted">My Shop</span>
+            <span class="px-3 py-2 text-muted">Portfolio</span>
+            <span class="px-3 py-2 text-muted">Collection</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="border-2 border-ink p-3 flex justify-between items-center gap-2"><div><strong>Idle Animation</strong><div class="type-mono-xs text-muted">From Rp640.000</div></div><span class="bg-caution text-ink border border-ink px-2 py-1 type-label-xs">[Start Request]</span></div>
+            <div class="border-2 border-ink p-3 flex justify-between items-center gap-2"><div><strong>Opening Stream Animation</strong><div class="type-mono-xs text-muted">From Rp950.000</div></div><span class="bg-caution text-ink border border-ink px-2 py-1 type-label-xs">[Start Request]</span></div>
+            <div class="border-2 border-ink p-3"><strong>[Half Body] Fantasy Style Illust</strong><div class="type-mono-xs text-muted">From Rp440.000</div></div>
+            <div class="border-2 border-ink p-3"><strong>[Full Body] Mecha</strong><div class="type-mono-xs text-muted">From Rp690.000</div></div>
+          </div>
+        </div>`;
+      }
+
+      if (isLo) {
+        return `<div class="p-5 font-mono text-[10px] text-white/70 space-y-4">
+          <div class="border-2 border-dashed border-white/40 p-4">[PROFILE: Tawapon (@Tawapon • Jakarta Pusat)] [CTA: Join Artist]</div>
+          <div class="flex gap-2"><span class="border border-dashed border-white/40 p-2">Requested</span><span class="border border-dashed border-white/40 p-2">Saved</span><span class="border border-dashed border-white/40 p-2">Liked</span></div>
+          <div class="border-2 border-dashed border-white/40 p-4">3D Print Diva OW (Rp950.000 • 3DZaku)</div>
+          <div class="border-2 border-dashed border-white/40 p-4">Saved Commission Draft (Ready for escrow checkout)</div>
+        </div>`;
+      }
+      return `<div class="relative p-5 text-ink space-y-4">
+        ${pin(1, 'Role Upgrade', 'top-6 right-5')}
+        <div class="bg-paper border-2 border-ink p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="type-headline-sm">Tawapon</h4>
+            <div class="type-mono-xs text-muted">@Tawapon • Jakarta Pusat</div>
+          </div>
+          <span class="bg-caution border-2 border-ink px-3 py-1.5 type-label-xs">Join Artist</span>
+        </div>
+        <div class="flex border-b-2 border-ink type-label-xs">
+          <span class="bg-ink text-pure border-b-4 border-caution px-3 py-2">Requested</span>
+          <span class="px-3 py-2 text-muted">Saved</span>
+          <span class="px-3 py-2 text-muted">Liked</span>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div class="border-2 border-ink p-3 bg-pure"><strong>3D Print Diva OW</strong> <span class="type-mono-xs text-muted">(Rp950.000 • 3DZaku)</span></div>
+          <div class="border-2 border-ink p-3 bg-caution"><strong>Saved Commission Draft</strong> <span class="type-mono-xs">(Ready for escrow checkout)</span></div>
+        </div>
+      </div>`;
+    }
+
+    function renderWireframes() {
+      document.getElementById('wf-hifi-layer').innerHTML = getWfHtml(wfScreen, 'hifi');
+      document.getElementById('wf-lofi-inner').innerHTML = getWfHtml(wfScreen, 'lofi');
+      const lofiLayer = document.getElementById('wf-lofi-layer');
+      const handle = document.getElementById('wf-slider-handle');
+      const lblLo = document.getElementById('lbl-lofi');
+      const lblHi = document.getElementById('lbl-hifi');
+
+      if (wfMode === 'lofi') {
+        lofiLayer.style.clipPath = 'inset(0 0% 0 0)';
+        handle.classList.add('hidden');
+        lblLo.classList.remove('hidden');
+        lblHi.classList.add('hidden');
+      } else if (wfMode === 'hifi') {
+        lofiLayer.style.clipPath = 'inset(0 100% 0 0)';
+        handle.classList.add('hidden');
+        lblLo.classList.add('hidden');
+        lblHi.classList.remove('hidden');
+      } else {
+        lofiLayer.style.clipPath = 'inset(0 50% 0 0)';
+        handle.style.left = '50%';
+        handle.setAttribute('aria-valuenow', '50');
+        handle.classList.remove('hidden');
+        lblLo.classList.remove('hidden');
+        lblHi.classList.remove('hidden');
+      }
+      document.getElementById('wf-reset-btn').classList.toggle('hidden', !uploaded.lofi && !uploaded.hifi);
+    }
+
+    function setWfScreen(s) {
+      wfScreen = s;
+      document.querySelectorAll('.wf-scr-btn').forEach(b => {
+        const isAct = b.getAttribute('data-screen') === s;
+        b.classList.toggle('is-active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      renderWireframes();
+    }
+
+    function setWfMode(m) {
+      wfMode = m;
+      document.querySelectorAll('.wf-mode-btn').forEach(b => {
+        const isAct = b.getAttribute('data-mode') === m;
+        b.classList.toggle('is-active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      renderWireframes();
+    }
+
+    function toggleUxPins() {
+      showPins = !showPins;
+      document.getElementById('ux-pins-btn').textContent = showPins ? 'UX Pins: ON' : 'UX Pins: OFF';
+      renderWireframes();
+    }
+
+    function handleWfUpload(e, layer) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        uploaded[layer] = ev.target.result;
+        renderWireframes();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetWfUploads() {
+      uploaded = { lofi: null, hifi: null };
+      renderWireframes();
+    }
+
+    // Compare Slider Dragging + Keyboard + Scroll Sync
+    (function initSlider() {
+      const container = document.getElementById('wf-compare-container');
+      const lofiLayer = document.getElementById('wf-lofi-layer');
+      const hifiScroll = document.getElementById('wf-hifi-layer');
+      const lofiScroll = document.getElementById('wf-lofi-inner');
+      const handle = document.getElementById('wf-slider-handle');
+      let dragging = false;
+      let pct = 50;
+      let syncing = false;
+
+      function syncScroll(src, dst) {
+        if (syncing) return;
+        syncing = true;
+        dst.scrollTop = src.scrollTop;
+        requestAnimationFrame(() => { syncing = false; });
+      }
+      hifiScroll.addEventListener('scroll', () => syncScroll(hifiScroll, lofiScroll), { passive: true });
+      lofiScroll.addEventListener('scroll', () => syncScroll(lofiScroll, hifiScroll), { passive: true });
+
+      function applyPct(val) {
+        pct = Math.max(4, Math.min(96, val));
+        lofiLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        handle.style.left = `${pct}%`;
+        handle.setAttribute('aria-valuenow', String(Math.round(pct)));
+      }
+
+      function update(clientX) {
+        if (wfMode !== 'compare') return;
+        const rect = container.getBoundingClientRect();
+        applyPct(((clientX - rect.left) / rect.width) * 100);
+      }
+
+      handle.addEventListener('mousedown', () => dragging = true);
+      window.addEventListener('mouseup', () => dragging = false);
+      window.addEventListener('mousemove', e => { if (dragging) update(e.clientX); });
+
+      handle.addEventListener('touchstart', () => dragging = true, { passive: true });
+      window.addEventListener('touchend', () => dragging = false);
+      window.addEventListener('touchmove', e => { if (dragging && e.touches[0]) update(e.touches[0].clientX); }, { passive: true });
+
+      handle.addEventListener('keydown', e => {
+        if (wfMode !== 'compare') return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); applyPct(pct - 4); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); applyPct(pct + 4); }
+      });
+    })();
+
+    /* =====================================================================
+       6. MOBILE DRAWER, SCROLL TELEMETRY, LEFT-RAIL SLIDING OVERLAY & KPIs
+    ===================================================================== */
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+    function toggleDrawer(open) {
+      mobileDrawer.classList.toggle('hidden', !open);
+    }
+    mobileBtn?.addEventListener('click', () => toggleDrawer(true));
+    mobileClose?.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop?.addEventListener('click', () => toggleDrawer(false));
+    document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
+
+    // Scroll Progress & Parallax Watermark
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docH) * 100))) : 0;
+      const railBar = document.getElementById('rail-progress-bar');
+      const telBar = document.getElementById('telemetry-bar');
+      const telPct = document.getElementById('telemetry-pct');
+      if (railBar) railBar.style.height = pct + '%';
+      if (telBar) telBar.style.width = pct + '%';
+      if (telPct) telPct.textContent = pct + '%';
+
+      const wm = document.getElementById('hero-watermark');
+      if (wm && window.scrollY < 1000) {
+        wm.style.transform = `translateX(${window.scrollY * 0.14}px)`;
+      }
+    }, { passive: true });
+
+    // IntersectionObserver for Sliding Left-Rail Active Overlay
+    const navItems = Array.from(document.querySelectorAll('.rail-nav-item'));
+    const navOverlay = document.getElementById('nav-overlay');
+    const telSec = document.getElementById('telemetry-sec');
+
+    const secObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          const code = entry.target.getAttribute('data-sec-code') || '00';
+          if (telSec) telSec.textContent = `[SEC // ${code}]`;
+          navItems.forEach((item, idx) => {
+            const active = item.getAttribute('data-section') === id;
+            item.classList.toggle('active', active);
+            if (active && navOverlay) {
+              navOverlay.style.transform = `translateY(${idx * 36}px)`;
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+
+    document.querySelectorAll('section[id], footer[id]').forEach(sec => secObserver.observe(sec));
+
+    // Scroll Reveal Observer
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // KPI Count-Up Animation
+    const kpiObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const target = parseFloat(el.getAttribute('data-target'));
+          const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          const duration = 900;
+          const start = performance.now();
+          function step(now) {
+            const progress = Math.min(1, (now - start) / duration);
+            const val = target * (1 - Math.pow(1 - progress, 3));
+            el.textContent = val.toFixed(decimals);
+            if (progress < 1) requestAnimationFrame(step);
+            else el.textContent = target.toFixed(decimals);
+          }
+          requestAnimationFrame(step);
+          kpiObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.kpi-num').forEach(el => kpiObs.observe(el));
+
+    // Initialize Dynamic Sections
+    renderThemeButtons();
+    renderAffinity();
+    renderPersona();
+    renderWireframes();
+  </script>
+</body>
+</html>
